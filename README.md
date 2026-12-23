@@ -1,31 +1,85 @@
-# Latiforge — Site vitrine
+# Latiforge — Site vitrine + assistant IA
 
 > **Forging digital products.** Latiforge conçoit des applications web sur
 > mesure pour les PME : facturation, gestion, tableaux de bord.
 
-Site vitrine officiel de la marque Latiforge. Une page, une stack moderne,
-zéro dépendance superflue.
+Site vitrine officiel de la marque Latiforge, avec assistant conversationnel
+IA (LATIFORGE AI), devis en ligne, blog et outils. Une stack moderne, un
+fournisseur LLM interchangeable par variables d'environnement.
 
 ## Stack
 
-- **Next.js 16** (App Router) + **TypeScript**
-- **Tailwind CSS 4** + **shadcn/ui**
-- Icônes **lucide-react**
-- Déploiement : **Vercel**
+- **Next.js 16** (App Router) + **TypeScript** + React 19
+- **Tailwind CSS 4** + **shadcn/ui** · icônes **lucide-react**
+- Assistant IA multi-fournisseur (GLM / Mistral) via API compatible OpenAI
+- Déploiement : **Vercel** (auto-déploiement à chaque push)
 
-## Lancer en local
+## Démarrage développeur
+
+Prérequis : **Node.js 20+** (LTS) et npm. Le lockfile `bun.lock` est fourni ;
+avec bun installé, `bun install` / `bun run dev` fonctionnent aussi.
 
 ```bash
+git clone https://github.com/funsoftwareafrica/latiforge.git
+cd latiforge
 npm install
-npm run dev
-# → http://localhost:3000
+cp .env.example .env.local    # puis renseignez LLM_API_KEY
+npm run dev                   # → http://localhost:3000
 ```
+
+Scripts : `npm run dev` · `npm run build` · `npm run start` · `npm run lint`
+
+## Variables d'environnement
+
+Copiez `.env.example` en `.env.local` (jamais commité) et renseignez :
+
+| Variable        | Rôle                          | Preset actuel                                     |
+| --------------- | ----------------------------- | ------------------------------------------------- |
+| `LLM_API_KEY`   | Clé du fournisseur LLM        | clé Zhipu (console bigmodel.cn ou z.ai)           |
+| `LLM_BASE_URL`  | Endpoint compatible OpenAI    | `https://open.bigmodel.cn/api/paas/v4` (z.ai : `https://api.z.ai/api/paas/v4`) |
+| `LLM_MODEL`     | Modèle principal              | `glm-4.5-flash` (palier gratuit)                  |
+
+Sans `.env.local`, l'assistant fonctionne quand même en **mode script**
+(qualification projet OK, sans conversation IA). Sur Vercel, ces 3 variables
+se créent dans Settings → Environment Variables.
+
+**Passer à Mistral** (après activation du pay-as-you-go sur
+console.mistral.ai) : changer uniquement ces 3 variables —
+`LLM_BASE_URL=https://api.mistral.ai/v1`, votre clé Mistral,
+`LLM_MODEL=mistral-medium-latest` (ou `mistral-large-latest`). La cascade
+prend automatiquement les replis Mistral, sans toucher au code.
+
+## Assistant LATIFORGE AI
+
+`POST /api/assistant` — conseiller conversationnel (projets, devis, discussion
+libre, culture générale) qui répond en JSON strict :
+`{ mode, modele, reponse, qualification }`.
+
+Trois niveaux testés en cascade :
+
+1. **API compatible OpenAI** (production) — cascade de modèles avec replis
+   automatiques selon le fournisseur déduit de `LLM_BASE_URL` :
+   GLM `glm-4.6 → air → flash` · Mistral `large → medium → small` avec mode
+   JSON garanti. Timeout 12 s, réessai unique, repli sur échec 429/402.
+2. **SDK local** (`z-ai-web-dev-sdk`, développement sans variables d'env).
+3. **Mode script** — qualification sans IA, toujours disponible.
+
+Limite de débit par IP (`src/middleware.ts`) ; les logs Vercel
+(`[assistant] modele …`) montrent statut HTTP et modèle sans jamais
+afficher de contenu ni de secret.
+
+## VS Code
+
+Ouvrez le dossier du dépôt : les extensions recommandées sont proposées
+automatiquement (`.vscode/extensions.json` — ESLint, Tailwind CSS
+IntelliSense). ESLint corrige à la sauvegarde et VS Code utilise le
+TypeScript du workspace (`.vscode/settings.json`).
 
 ## Déployer sur Vercel
 
-1. Pousser ce dépôt sur GitHub (compte **latiforge**)
-2. Sur vercel.com : **Add New → Project** → importer le dépôt
-3. **Deploy** — zéro configuration nécessaire
+1. vercel.com → **Add New → Project** → importer `funsoftwareafrica/latiforge`
+2. Ajouter les 3 variables `LLM_*` (valeurs du preset actuel, voir ci-dessus)
+3. **Deploy** — chaque push sur `main` redéploie automatiquement
 
 ## Personnaliser
 
@@ -43,20 +97,27 @@ npm run dev
 
 ```
 src/app/
-├── layout.tsx     → Métadonnées SEO + carte de partage + JSON-LD + Analytics
-├── page.tsx       → Toutes les sections du site (Navbar → Footer)
-├── not-found.tsx  → Page 404 brandée
-├── sitemap.ts     → Sitemap (SEO)
-├── icon.png       → Favicon léger (128×128, généré depuis emblem.png)
-├── apple-icon.png → Icône iOS (180×180)
-└── globals.css    → Thème « Braise » + pack esthétique (étincelles, spotlight,
-                     révélation au scroll, shimmer, flicker, reflets CTA)
-src/components/
-└── spotlight-card.tsx → SEUL composant client du site (halo qui suit le curseur)
-public/
-├── lockup.png     → Logo complet (enclume + wordmark)
-├── emblem.png     → Emblème carré (navbar, footer, source des icônes)
-└── og-image.png   → Carte de partage WhatsApp / LinkedIn / X (1200×630)
+├── layout.tsx       → SEO global, JSON-LD, carte de partage, Analytics
+├── page.tsx         → Home (sections Navbar → Footer)
+├── fr/ · en/        → Pages par langue (language-switcher)
+├── devis/           → Devis en ligne (formulaire multi-étapes)
+├── outils/tva/      → Calculatrice TVA UEMOA (8 pays, FCFA)
+├── blog/            → Articles markdown SSG (+ [slug], 404 propre)
+├── api/assistant/   → Assistant IA (cascade multi-fournisseur)
+├── api/contact/     → Contact (validation zod, WhatsApp pré-rempli)
+├── api/             → Santé (numéro de version)
+├── sitemap.ts       → Sitemap (SEO)
+├── not-found.tsx    → 404 brandée
+└── globals.css      → Thème « Braise » (étincelles, spotlight, shimmer)
+
+src/components/       → latiforge-ai (assistant), project-configurator,
+                        devis-form, contact-form, blog/, site-nav,
+                        site-footer, interactive-lab, theme-toggle,
+                        mobile-menu, ui/ (shadcn/ui)
+src/lib/              → site.ts (constantes), blog.ts, assistant/
+src/middleware.ts     → Limite de débit par IP sur les API
+data/                 → leads.json (stockage best-effort)
+public/               → lockup.png, emblem.png, og-image.png, icônes
 ```
 
 ## Analytics
@@ -70,6 +131,29 @@ déploiement. Aucune donnée personnelle n'est collectée.
 © 2026 Latiforge — Forged in silence
 
 ## Changelog
+
+### v4.8 — prêt pour VS Code
+- README développeur complet : variables d'environnement, assistant,
+  structure à jour, déploiement Vercel
+- `.env.example` (presets Zhipu gratuit / Mistral) + exception `.gitignore`
+- `.vscode/` : extensions recommandées, ESLint à la sauvegarde, TypeScript
+  du workspace
+
+### v4.7 — assistant multi-fournisseur
+- Cascade selon l'endpoint : GLM `4.6 → air → flash` ; Mistral
+  `large → medium → small` avec `response_format: json_object`
+- Modèle par défaut déduit de `LLM_BASE_URL`, bascule par variables d'env
+  uniquement
+- `bun.lock` resynchronisé (`remark-gfm`, blobs installés)
+
+### v4.6 — LATIFORGE AI cultivé
+- Cascade GLM + champ `modele` dans la réponse, prompt culture générale
+  (histoire, sciences, arts, cultures africaines et mondiales, humour),
+  250 mots pour le fond culturel, température 0.7, accueil qui invite à
+  discuter
+- Garde anti-hallucination culturelle (v4.6c), réessai unique sur timeout
+  et repli sur échec 429/402 (v4.6d), diagnostics de logs sans contenu ni
+  secret (v4.6b)
 
 ### v1.4 (14/11/2026) — contact, devis, outils, blog
 - API `POST /api/contact` : validation zod (messages en français), stockage
