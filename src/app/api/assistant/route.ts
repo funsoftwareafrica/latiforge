@@ -4,12 +4,13 @@ import { connaissances, type Locale } from "@/lib/assistant/knowledge";
 import { reponseScriptee } from "@/lib/assistant/moteur";
 
 /* ════════════════════════════════════════════════════════════
-   API /api/assistant — v2.1
+   API /api/assistant — v2.2
    LATIFORGE AI : conseiller conversationnel cultivé.
    Trois niveaux de fournisseur, testés dans cet ordre :
    1. Cascade de modèles sur API compatible OpenAI (LLM_API_KEY,
       LLM_BASE_URL, LLM_MODEL) : le plus intelligent d'abord,
-      replis automatiques selon le fournisseur — Mistral :
+      replis automatiques selon le fournisseur — Gemini :
+      4-neon → 3.8-flash → 3.5-flash-lite ; Mistral :
       large → medium → small ; GLM : 4.6 → air → flash → prod
    2. SDK z-ai-web-dev-sdk (config locale ~/.z-ai-config) → dev
    3. Moteur de qualification scripté → toujours disponible
@@ -218,11 +219,23 @@ function estMistral(base: string): boolean {
   return base.includes("mistral.ai");
 }
 
+/* Gemini (Google AI Studio, palier gratuit) : endpoint compatible
+   OpenAI officiel — generativelanguage.googleapis.com/v1beta/openai.
+   Pas de response_format json_object envoyé : Google ne le documente
+   pas sans schéma, l'extraction JSON locale (extraireJson) fait le
+   travail. Le raisonnement interne des modèles 3/4 ne se désactive
+   pas (conception Google) — le timeout et la cascade l'absorbent. */
+function estGemini(base: string): boolean {
+  return base.includes("generativelanguage.googleapis.com");
+}
+
 /* Replis par fournisseur, du plus intelligent au plus léger : le
    principal est LLM_MODEL, sinon le premier de la liste. Bascule
    de fournisseur par variables d'environnement uniquement
    (LLM_BASE_URL + LLM_API_KEY + LLM_MODEL), sans toucher au code. */
 function replisDefaut(base: string): string[] {
+  if (estGemini(base))
+    return ["gemini-4-neon", "gemini-3.8-flash", "gemini-3.5-flash-lite"];
   if (estMistral(base))
     return ["mistral-large-latest", "mistral-medium-latest", "mistral-small-latest"];
   if (estZhipu(base)) return ["glm-4.6", "glm-4.5-air", "glm-4.5-flash"];
@@ -234,7 +247,7 @@ function replisDefaut(base: string): string[] {
    couvre pas le modèle (402/403) ou si son débit est atteint (429). */
 function listeModeles(base: string): string[] {
   const replis = replisDefaut(base);
-  const principal = (process.env.LLM_MODEL ?? replis[0] ?? "mistral-large-latest").trim();
+  const principal = (process.env.LLM_MODEL ?? replis[0] ?? "gemini-4-neon").trim();
   return [principal, ...replis.filter((m) => m !== principal)];
 }
 
@@ -253,7 +266,7 @@ async function appelApiCompatible(
   for (const modele of listeModeles(base)) {
     for (let essai = 0; essai < 2; essai++) {
       try {
-        const reponse = await fetch(`${base}/chat/completions`, {
+        const reponse = await fetch(`${base.replace(/\/+$/, "")}/chat/completions`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

@@ -11,7 +11,7 @@ fournisseur LLM interchangeable par variables d'environnement.
 
 - **Next.js 16** (App Router) + **TypeScript** + React 19
 - **Tailwind CSS 4** + **shadcn/ui** · icônes **lucide-react**
-- Assistant IA multi-fournisseur (GLM / Mistral) via API compatible OpenAI
+- Assistant IA multi-fournisseur (GLM / Gemini) via API compatible OpenAI
 - Déploiement : **Vercel** (auto-déploiement à chaque push)
 
 ## Démarrage développeur
@@ -43,11 +43,13 @@ Sans `.env.local`, l'assistant fonctionne quand même en **mode script**
 (qualification projet OK, sans conversation IA). Sur Vercel, ces 3 variables
 se créent dans Settings → Environment Variables.
 
-**Passer à Mistral** (après activation du pay-as-you-go sur
-console.mistral.ai) : changer uniquement ces 3 variables —
-`LLM_BASE_URL=https://api.mistral.ai/v1`, votre clé Mistral,
-`LLM_MODEL=mistral-medium-latest` (ou `mistral-large-latest`). La cascade
-prend automatiquement les replis Mistral, sans toucher au code.
+**Passer à Gemini** (palier gratuit de Google AI Studio — clé gratuite sur
+[aistudio.google.com/apikey](https://aistudio.google.com/apikey)) : changer
+uniquement ces 3 variables —
+`LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai`,
+votre clé Gemini, `LLM_MODEL=gemini-3.6-flash` (ou laissez vide pour que la
+cascade démarre au plus brillant disponible : `gemini-4-neon →
+3.8-flash → 3.5-flash-lite`). Sans changement de code.
 
 ## Assistant LATIFORGE AI
 
@@ -59,8 +61,9 @@ Trois niveaux testés en cascade :
 
 1. **API compatible OpenAI** (production) — cascade de modèles avec replis
    automatiques selon le fournisseur déduit de `LLM_BASE_URL` :
-   GLM `glm-4.6 → air → flash` · Mistral `large → medium → small` avec mode
-   JSON garanti. Timeout 12 s, réessai unique, repli sur échec 429/402.
+   GLM `glm-4.6 → air → flash` · Gemini `4-neon → 3.8-flash →
+   3.5-flash-lite` · Mistral `large → medium → small` (mode JSON garanti
+   sur Mistral). Timeout 12 s, réessai unique, repli sur échec 429/402.
 2. **SDK local** (`z-ai-web-dev-sdk`, développement sans variables d'env).
 3. **Mode script** — qualification sans IA, toujours disponible.
 
@@ -131,6 +134,14 @@ déploiement. Aucune donnée personnelle n'est collectée.
 © 2026 Latiforge — Forged in silence
 
 ## Changelog
+
+### v4.9 — support Gemini
+- Preset Gemini (Google AI Studio, palier gratuit) dans `.env.example`,
+  cascade `gemini-4-neon → 3.8-flash → 3.5-flash-lite`
+- Endpoint compatible OpenAI officiel de Google, robuste aux slashes
+  finaux ; pas de `response_format` pour Gemini (non documenté sans
+  schéma — l'extraction JSON locale fait le travail)
+- README mis à jour (bascule Gemini en 3 variables, gratuit)
 
 ### v4.8 — prêt pour VS Code
 - README développeur complet : variables d'environnement, assistant,
