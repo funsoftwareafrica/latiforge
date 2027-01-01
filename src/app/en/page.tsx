@@ -6,16 +6,13 @@ import { SiteFooter } from "@/components/site-footer";
 import { ContactForm } from "@/components/contact-form";
 import { FaqSection } from "@/components/faq-section";
 import { LogoReveal } from "@/components/logo-reveal";
-import { CaseStudies } from "@/components/case-studies";
 import { InteractiveLab } from "@/components/interactive-lab";
-import { Offers } from "@/components/offers";
 import { ProjectConfigurator } from "@/components/project-configurator";
 import { Founder } from "@/components/founder";
+import { Scene } from "@/components/scene";
 import { Markets } from "@/components/markets";
-import { TECH_LOGOS, type TechSlug } from "@/components/tech-icons";
 import Image from "next/image";
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import {
   AppWindow,
   ArrowRight,
@@ -29,7 +26,6 @@ import {
   Layers,
   Mail,
   MessageCircle,
-  MonitorSmartphone,
   Phone,
   ShieldCheck,
   Smartphone,
@@ -91,27 +87,6 @@ const ANTELOPEPAY_WHATSAPP_EN = whatsappUrl(
   "Hello Latiforge, I would like to learn more about AntelopePay and discuss my use case."
 );
 
-/* Étincelles montantes du hero — valeurs fixes (déterministes). */
-const EMBER_PARTICLES: Array<{
-  left: string;
-  size: number;
-  duration: string;
-  delay: string;
-  drift: string;
-  opacity: number;
-}> = [
-  { left: "8%", size: 5, duration: "8s", delay: "0s", drift: "24px", opacity: 0.7 },
-  { left: "16%", size: 3, duration: "11s", delay: "2.5s", drift: "-18px", opacity: 0.5 },
-  { left: "24%", size: 4, duration: "9s", delay: "1.2s", drift: "30px", opacity: 0.6 },
-  { left: "37%", size: 3, duration: "12s", delay: "4s", drift: "-26px", opacity: 0.45 },
-  { left: "49%", size: 5, duration: "8.5s", delay: "0.8s", drift: "18px", opacity: 0.65 },
-  { left: "58%", size: 3, duration: "10s", delay: "3.2s", drift: "-32px", opacity: 0.5 },
-  { left: "67%", size: 4, duration: "9.5s", delay: "1.8s", drift: "22px", opacity: 0.6 },
-  { left: "76%", size: 3, duration: "11.5s", delay: "5s", drift: "-20px", opacity: 0.45 },
-  { left: "85%", size: 5, duration: "8.8s", delay: "2.8s", drift: "26px", opacity: 0.6 },
-  { left: "93%", size: 4, duration: "10.5s", delay: "3.8s", drift: "-24px", opacity: 0.5 },
-];
-
 function SectionHeader({
   label,
   title,
@@ -139,32 +114,6 @@ function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10" />
-
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[-180px] -z-10 h-[420px] w-[720px] max-w-full -translate-x-1/2 rounded-full bg-primary/20 blur-[130px] animate-ember-pulse"
-      />
-
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        {EMBER_PARTICLES.map((particle, index) => (
-          <span
-            key={index}
-            className="ember-particle"
-            style={{
-              left: particle.left,
-              width: particle.size,
-              height: particle.size,
-              "--ember-duration": particle.duration,
-              "--ember-delay": particle.delay,
-              "--ember-drift": particle.drift,
-              "--ember-opacity": particle.opacity,
-            } as CSSProperties}
-          />
-        ))}
-      </div>
 
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 py-20 sm:px-6 md:grid-cols-2 md:py-28">
         <div>
@@ -225,11 +174,7 @@ function Hero() {
         </div>
 
         {/* Visual: animated monogram reveal (poster = static lockup) */}
-        <div className="relative animate-ember-float">
-          <div
-            aria-hidden
-            className="absolute inset-10 rounded-full bg-primary/25 blur-3xl"
-          />
+        <div className="relative">
           <div className="ignition relative mx-auto w-full max-w-md overflow-hidden rounded-3xl bg-[#f5f1e8] ring-1 ring-primary/30 shadow-2xl shadow-primary/10">
             <LogoReveal className="block h-auto w-full" />
           </div>
@@ -237,42 +182,6 @@ function Hero() {
       </div>
 
       <div aria-hidden className="divider-forge" />
-    </section>
-  );
-}
-
-/* ══════════════════ 2. WHY LATIFORGE ══════════════════ */
-const VALUE_PROPS = [
-  {
-    title: "Concrete products",
-    text: "We build our own applications, which lets us apply our methods to real projects before offering them to other companies.",
-  },
-  {
-    title: "A structured approach",
-    text: "Every project starts with understanding your needs, followed by clear design, progressive development and testing.",
-  },
-  {
-    title: "Lasting support",
-    text: "We favour maintainable, documented solutions that can evolve with your business needs.",
-  },
-];
-
-function ValueProp() {
-  return (
-    <section aria-label="Why Latiforge" className="border-b border-border/60">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 md:grid-cols-3">
-        {VALUE_PROPS.map((prop, index) => (
-          <div key={prop.title} className="flex flex-col">
-            <span className="font-mono text-xs tabular-nums text-primary">
-              0{index + 1}
-            </span>
-            <h2 className="mt-2 text-lg font-semibold">{prop.title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {prop.text}
-            </p>
-          </div>
-        ))}
-      </div>
     </section>
   );
 }
@@ -347,12 +256,6 @@ function Services() {
               <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
                 <service.icon className="size-6" aria-hidden />
               </div>
-              <span
-                aria-hidden
-                className="font-mono text-xs tabular-nums text-muted-foreground/50"
-              >
-                0{index + 1}
-              </span>
             </div>
             <h3 className="mt-5 font-semibold">{service.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -562,237 +465,6 @@ function Products() {
   );
 }
 
-/* ══════════════════ 5. TECHNOLOGY (official logos) ══════════════════ */
-const TECH_GROUPS: Array<{ label: string; slugs: TechSlug[] }> = [
-  { label: "Frontend", slugs: ["nextdotjs", "react", "typescript", "javascript", "tailwindcss"] },
-  { label: "Backend & databases", slugs: ["nodedotjs", "postgresql", "prisma"] },
-  { label: "Mobile & desktop", slugs: ["flutter", "dart"] },
-];
-
-/* PWA and Applied AI: generic pictograms (not brands), same visual
-   treatment as the official logos. */
-const TECH_PICTOGRAMS = [
-  { name: "PWA", icon: MonitorSmartphone },
-  { name: "Applied AI", icon: Sparkles },
-];
-
-function TechSection() {
-  return (
-    <section id="technologies" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-      <SectionHeader
-        label="Technology"
-        title="The technology behind our solutions"
-        subtitle="Proven technologies for building reliable, performant and maintainable applications."
-      />
-
-      <div className="grid gap-8 lg:grid-cols-2">
-        {TECH_GROUPS.map((group) => (
-          <div key={group.label}>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
-              {group.label}
-            </p>
-            <ul className="mt-4 flex flex-wrap gap-4" aria-label={group.label}>
-              {group.slugs.map((slug) => {
-                const logo = TECH_LOGOS[slug];
-                return (
-                  <li
-                    key={slug}
-                    className="group/tech flex items-center gap-2.5 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground/90 transition-colors duration-200 hover:border-primary/50"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden
-                      className="size-8 shrink-0 text-muted-foreground transition-colors duration-200 group-hover/tech:text-[var(--brand)]"
-                      style={{ "--brand": logo.color } as CSSProperties}
-                    >
-                      <path d={logo.d} />
-                    </svg>
-                    {logo.name}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
-            Other
-          </p>
-          <ul className="mt-4 flex flex-wrap gap-4" aria-label="Other skills">
-            {TECH_PICTOGRAMS.map((pictogram) => (
-              <li
-                key={pictogram.name}
-                className="group/tech flex items-center gap-2.5 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground/90 transition-colors duration-200 hover:border-primary/50"
-              >
-                <pictogram.icon
-                  aria-hidden
-                  className="size-8 shrink-0 text-muted-foreground transition-colors duration-200 group-hover/tech:text-primary"
-                />
-                {pictogram.name}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-        No trendy tech for show: every choice is justified by stability,
-        speed and maintenance cost over three to five years. The logos shown
-        are the official identities of each technology; PWA and Applied AI
-        are represented by generic pictograms.
-      </p>
-    </section>
-  );
-}
-
-/* ══════════════════ 6. OUR APPROACH (differentiation) ══════════════════ */
-const ADVANTAGES = [
-  {
-    title: "Tailor-made solutions",
-    text: "Every application is designed around the project's needs — no imposed template: features follow your real processes.",
-  },
-  {
-    title: "Direct communication",
-    text: "Clear exchanges with the person responsible for development. No middleman, no jargon: you talk to whoever builds.",
-  },
-  {
-    title: "Transparent quotes",
-    text: "Scope and costs defined before the project starts. You know what you pay, and for what.",
-  },
-  {
-    title: "Step-by-step development",
-    text: "Milestones that let you follow progress: what's delivered, what remains, what comes next.",
-  },
-  {
-    title: "Maintainable code",
-    text: "An organised, documented architecture that makes evolution easy — by us, or by any developer who takes over.",
-  },
-  {
-    title: "Ongoing support",
-    text: "Maintenance and improvements available after delivery: your tool keeps evolving with your business.",
-  },
-];
-
-function Approche() {
-  return (
-    <section id="approche" className="border-y border-border/60 bg-muted/30">
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-        <SectionHeader
-          label="Our approach"
-          title="Why work with Latiforge?"
-        />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {ADVANTAGES.map((advantage, index) => (
-            <SpotlightCard
-              key={advantage.title}
-              className="rounded-2xl border border-border/70 bg-card p-6"
-            >
-              <span
-                aria-hidden
-                className="font-mono text-xs tabular-nums text-primary"
-              >
-                0{index + 1}
-              </span>
-              <h3 className="mt-3 font-semibold">{advantage.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {advantage.text}
-              </p>
-            </SpotlightCard>
-          ))}
-
-          {/* 7th argument, full-width highlight */}
-          <SpotlightCard className="rounded-2xl border border-primary/40 bg-card p-6 sm:col-span-2 lg:col-span-3">
-            <span aria-hidden className="font-mono text-xs tabular-nums text-primary">
-              07
-            </span>
-            <h3 className="mt-3 font-semibold">Remote collaboration</h3>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-              We work from Niamey with clients in Niger, Belgium, France and
-              beyond: regular video-call check-ins, online demos at every
-              milestone, day-to-day exchanges over WhatsApp or email. Distance
-              doesn&apos;t compromise clarity or pace — and a test account
-              lets you follow the product while it is being built.
-            </p>
-          </SpotlightCard>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ══════════════════ 7. ABOUT ══════════════════ */
-const PILLARS = [
-  {
-    icon: FileText,
-    title: "Craftsmanship",
-    text: "Every screen, every request, every error message is worked on. Detail isn't a luxury: it's what separates a tool you tolerate from a tool you like using.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Reliability before the demo",
-    text: "We run our own products. When something breaks, we fix it — weekends included. That responsibility shapes the way we code.",
-  },
-  {
-    icon: MessageCircle,
-    title: "Human answers",
-    text: "No unanswered ticket, no fog of jargon. You talk directly to the person building your software.",
-  },
-];
-
-function About() {
-  return (
-    <section id="apropos" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-      <SectionHeader
-        label="About"
-        title="An independent studio with a demanding standard."
-      />
-      <div className="mx-auto max-w-3xl space-y-4 text-center">
-        <p className="text-lg leading-relaxed text-muted-foreground">
-          Latiforge is an agency building business and accounting
-          software, based in Niamey. We serve Niger and Belgium first, with
-          the ambition of then supporting companies all over the world.
-        </p>
-        <p className="text-lg leading-relaxed text-muted-foreground">
-          Our approach rests on one conviction: good software solves a
-          concrete problem and remains useful over time.
-        </p>
-        <p className="text-lg leading-relaxed text-muted-foreground">
-          The studio is backed by a software-engineering background and an
-          entrepreneurial vision: mastering every layer — data, backend,
-          interface — to design, build and evolve products ourselves, with no
-          dependencies. Our ambition: forge software from Niamey that is used
-          far beyond our borders.
-        </p>
-        <p className="text-lg leading-relaxed text-muted-foreground">
-          We work remotely, with clear communication and follow-up adapted
-          to each client&apos;s needs — in Niger, in Europe and
-          internationally.
-        </p>
-      </div>
-
-      <div className="mt-14 grid gap-10 sm:grid-cols-3">
-        {PILLARS.map((pillar) => (
-          <div key={pillar.title} className="flex flex-col items-center text-center">
-            <div className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <pillar.icon className="size-5" aria-hidden />
-            </div>
-            <h3 className="mt-4 font-semibold">{pillar.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {pillar.text}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <p className="mt-14 text-center text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-        Based in Niamey, Niger · Remote projects in Europe and worldwide
-      </p>
-    </section>
-  );
-}
-
 /* ══════════════════ 8. CONTACT ══════════════════ */
 const CONTACT_CHANNELS = [
   {
@@ -880,10 +552,6 @@ function Contact() {
         </div>
 
         <div id="contact-form" className="relative mx-auto max-w-2xl scroll-mt-24">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[-120px] -z-10 h-[300px] w-[500px] -translate-x-1/2 rounded-full bg-primary/25 blur-[100px] animate-ember-pulse"
-          />
           <ContactForm />
         </div>
       </div>
@@ -912,18 +580,13 @@ export default function PageEn() {
       <SiteNav home locale="en" />
       <main className="flex-1">
         <Hero />
+        <Scene locale="en" />
         <Markets locale="en" />
-        <ValueProp />
         <Services />
         <Products />
-        <CaseStudies locale="en" />
         <InteractiveLab locale="en" />
-        <TechSection />
         <Founder locale="en" />
-        <Offers locale="en" />
-        <Approche />
         <ConfiguratorSection />
-        <About />
         <FaqSection
           questions={QUESTIONS_EN}
           titre="Frequently asked questions"
