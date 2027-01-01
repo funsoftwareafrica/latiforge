@@ -2,6 +2,7 @@ import Image from "next/image";
 import {
   ANTELOPEPAY_DEMO_URL,
   ANTELOPEPAY_URL,
+  BAOBAB_URL,
   GITHUB_URL,
   LINKEDIN_URL,
   MAILTO,
@@ -33,6 +34,7 @@ const TEXTE = {
     baseline:
       "Agence de création de logiciels métier et comptables, pour le Niger, la Belgique et le monde.",
     produits: "Produits",
+    baobab: "Le Baobab — restaurant",
     antelopepay: "AntelopePay — paiements",
     demoAp: "Démo AntelopePay",
     studio: "Studio",
@@ -52,6 +54,7 @@ const TEXTE = {
     baseline:
       "Business and accounting software agency, for Niger, Belgium and the world.",
     produits: "Products",
+    baobab: "Le Baobab — restaurant",
     antelopepay: "AntelopePay — payments",
     demoAp: "AntelopePay demo",
     studio: "Studio",
@@ -80,6 +83,7 @@ function colonnes(
     {
       titre: t.produits,
       liens: [
+        { label: t.baobab, href: BAOBAB_URL, externe: true },
         { label: t.antelopepay, href: ANTELOPEPAY_URL, externe: true },
         { label: t.demoAp, href: ANTELOPEPAY_DEMO_URL, externe: true },
       ],

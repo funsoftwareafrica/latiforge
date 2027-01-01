@@ -53,7 +53,7 @@ const QUESTIONS_FR = [
   {
     question: "Peut-on tester vos produits ?",
     reponse:
-      "Oui. AntelopePay est accessible en ligne en démonstration gratuite, sans inscription. Pour un logiciel métier développé sur mesure, nous organisons une démonstration personnalisée sur demande.",
+      "Oui. L'application de restaurant Le Baobab et AntelopePay sont accessibles en ligne. Pour un logiciel métier développé sur mesure, nous organisons une démonstration personnalisée sur demande.",
   },
   {
     question: "Comment démarrer un projet ?",

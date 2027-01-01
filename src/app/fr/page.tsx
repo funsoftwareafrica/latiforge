@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import {
   ANTELOPEPAY_DEMO_URL,
+  BAOBAB_URL,
   ANTELOPEPAY_WHATSAPP_URL,
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
@@ -282,7 +283,50 @@ function Products() {
           subtitle="Des solutions logicielles conçues pour répondre aux besoins concrets des entreprises et des professionnels."
         />
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
+          {/* Produit : Le Baobab — application de restaurant en ligne. */}
+          <article className="flex flex-col overflow-hidden rounded-2xl border border-primary/50 bg-card">
+            <div className="border-b border-border/60 bg-muted/40 p-4">
+              <Image
+                src="/produits/baobab-capture.png"
+                alt="Menu de l'application de restaurant Le Baobab"
+                width={1280}
+                height={800}
+                className="h-auto w-full rounded-xl ring-1 ring-border/60"
+              />
+            </div>
+            <div className="flex flex-1 flex-col p-6 sm:p-8">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="outline" className="border-primary/40 bg-primary/10 text-primary">
+                  Logiciel métier · Restauration
+                </Badge>
+                <Badge variant="outline" className="gap-2 border-primary/40 bg-primary/10 text-primary">
+                  <span className="pulse-dot" aria-hidden />
+                  En ligne
+                </Badge>
+              </div>
+              <h3 className="mt-5 text-2xl font-bold">Le Baobab — commande en ligne pour restaurant</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Le client consulte le menu, commande et suit sa livraison. Le restaurant et le livreur disposent chacun de leur espace.
+              </p>
+              <ul aria-label="Fonctionnalités de l'application Le Baobab" className="mt-4 flex flex-wrap gap-2">
+                {["Menu par catégorie", "Panier et commande", "Suivi de commande", "Espace restaurant", "Espace livreur", "Zones de livraison", "Euro et FCFA", "WhatsApp"].map((feature) => (
+                  <li key={feature} className="rounded-full border border-border/70 bg-muted/40 px-3 py-1 text-xs text-muted-foreground">
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto pt-7">
+                <Button asChild className="btn-shine">
+                  <a href={BAOBAB_URL} target="_blank" rel="noopener noreferrer">
+                    Voir l'application
+                    <ArrowUpRight className="size-4" aria-hidden />
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </article>
+
           {/* Produit 2 : AntelopePay — démonstration en ligne, déploiement progressif */}
           <article className="flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card">
             <div className="border-b border-border/60 bg-muted/40 p-4">

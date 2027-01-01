@@ -13,6 +13,8 @@ export const CONTACT_PHONE_DISPLAY =
 /** WhatsApp de l'agence — canal n°1 au Niger */
 export const WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "22791599100";
+/** Le Baobab : application de commande en ligne pour restaurant. */
+export const BAOBAB_URL = "https://restaurant-baobab.vercel.app/#/accueil";
 export const ANTELOPEPAY_URL = "https://antelope-pro.vercel.app/";
 /* L'app AntelopePay elle-même est la démo publique (pas de route /demo).
    UTM pour suivre le trafic envoyé par le site Latiforge. */

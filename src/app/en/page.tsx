@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import {
   ANTELOPEPAY_DEMO_URL,
+  BAOBAB_URL,
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   MAILTO,
@@ -284,7 +285,50 @@ function Products() {
           subtitle="Software solutions built to meet the concrete needs of businesses and professionals."
         />
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
+          {/* Produit : Le Baobab — application de restaurant en ligne. */}
+          <article className="flex flex-col overflow-hidden rounded-2xl border border-primary/50 bg-card">
+            <div className="border-b border-border/60 bg-muted/40 p-4">
+              <Image
+                src="/produits/baobab-capture.png"
+                alt="Menu of the Le Baobab restaurant app"
+                width={1280}
+                height={800}
+                className="h-auto w-full rounded-xl ring-1 ring-border/60"
+              />
+            </div>
+            <div className="flex flex-1 flex-col p-6 sm:p-8">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="outline" className="border-primary/40 bg-primary/10 text-primary">
+                  Business software · Food service
+                </Badge>
+                <Badge variant="outline" className="gap-2 border-primary/40 bg-primary/10 text-primary">
+                  <span className="pulse-dot" aria-hidden />
+                  Online
+                </Badge>
+              </div>
+              <h3 className="mt-5 text-2xl font-bold">Le Baobab — online ordering for restaurants</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Customers browse the menu, order and track their delivery. The restaurant and the driver each have their own space.
+              </p>
+              <ul aria-label="Features of the Le Baobab app" className="mt-4 flex flex-wrap gap-2">
+                {["Menu by category", "Cart and ordering", "Order tracking", "Restaurant space", "Driver space", "Delivery zones", "Euro and FCFA", "WhatsApp"].map((feature) => (
+                  <li key={feature} className="rounded-full border border-border/70 bg-muted/40 px-3 py-1 text-xs text-muted-foreground">
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto pt-7">
+                <Button asChild className="btn-shine">
+                  <a href={BAOBAB_URL} target="_blank" rel="noopener noreferrer">
+                    View the app
+                    <ArrowUpRight className="size-4" aria-hidden />
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </article>
+
           {/* Product 2: AntelopePay — demo online, progressive rollout */}
           <article className="flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card">
             <div className="border-b border-border/60 bg-muted/40 p-4">
@@ -644,7 +688,7 @@ const QUESTIONS_EN = [
   {
     question: "Can we test your products?",
     reponse:
-      "Yes. AntelopePay is available online as a free demo, no signup required. For a custom business application, we arrange a personalised demo on request.",
+      "Yes. The Le Baobab restaurant app and AntelopePay are available online. For a custom business application, we arrange a personalised demo on request.",
   },
   {
     question: "How do we start a project?",

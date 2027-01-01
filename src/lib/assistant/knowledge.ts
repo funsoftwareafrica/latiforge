@@ -18,6 +18,24 @@ export type Produit = {
 const PRODUITS: Record<Locale, Produit[]> = {
   fr: [
     {
+      nom: "Le Baobab (application de restaurant)",
+      categorie: "Logiciel métier · Restauration",
+      statut: "En ligne : https://restaurant-baobab.vercel.app",
+      description:
+        "Commande en ligne pour restaurant : le client consulte le menu, commande et suit sa livraison ; le restaurant et le livreur ont chacun leur espace.",
+      fonctionnalites: [
+        "Menu par catégorie",
+        "Panier et commande",
+        "Suivi de commande",
+        "Espace restaurant",
+        "Espace livreur",
+        "Zones de livraison",
+        "Paiement à la livraison",
+        "Euro et FCFA",
+        "WhatsApp",
+      ],
+    },
+    {
       nom: "AntelopePay",
       categorie: "Fintech · Gestion des paiements",
       statut: "Déployé en démonstration (déploiement progressif)",
@@ -49,6 +67,24 @@ const PRODUITS: Record<Locale, Produit[]> = {
     },
   ],
   en: [
+    {
+      nom: "Le Baobab (restaurant app)",
+      categorie: "Business software · Food service",
+      statut: "Online: https://restaurant-baobab.vercel.app",
+      description:
+        "Online ordering for restaurants: customers browse the menu, order and track their delivery; the restaurant and the driver each have their own space.",
+      fonctionnalites: [
+        "Menu by category",
+        "Cart and ordering",
+        "Order tracking",
+        "Restaurant space",
+        "Driver space",
+        "Delivery zones",
+        "Payment on delivery",
+        "Euro and FCFA",
+        "WhatsApp",
+      ],
+    },
     {
       nom: "AntelopePay",
       categorie: "Fintech · Payment management",
