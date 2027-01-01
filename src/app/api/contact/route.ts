@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { getStore } from "@netlify/blobs";
 import { put, list, get } from "@vercel/blob";
 import { z } from "zod";
-import { WHATSAPP_NUMBER } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, WHATSAPP_NUMBER } from "@/lib/site";
+import { envoyerLeadParEmail, type Lead } from "@/lib/mail-lead";
 
 /* Adaptateur de stockage des leads, selon l'hôte :
    - BLOB_READ_WRITE_TOKEN défini → Vercel Blob, accès privé
@@ -32,7 +33,9 @@ async function ecrireLead(cle: string, lead: Lead): Promise<void> {
    - Persistance réelle : chaque lead est un JSON privé sur
      Netlify Blobs (latiforge/leads/<id>.json), consultable via
      GET /api/contact?key=<ADMIN_KEY>.
-   - Réponse 200 { ok: true, whatsappUrl } dans tous les cas valides
+   - E-mail à chaque demande via Resend (voir src/lib/mail-lead.ts)
+   - Réponse 200 { ok: true, whatsappUrl } si la demande est enregistrée
+     ou envoyée, 503 sinon
    ════════════════════════════════════════════════════════════ */
 
 const contactSchema = z.object({
@@ -61,27 +64,30 @@ const contactSchema = z.object({
   details: z.unknown().optional(),
 });
 
-type Lead = {
-  id: string;
-  receivedAt: string;
-  type: "contact" | "devis";
-  nom: string;
-  telephone: string;
-  email?: string;
-  message: string;
-  details?: unknown;
-};
-
 /** Persistance d'un lead : un fichier JSON privé par lead */
-async function saveLead(lead: Lead): Promise<boolean | string> {
+async function saveLead(lead: Lead): Promise<boolean> {
   try {
     await ecrireLead(`latiforge/leads/${lead.id}.json`, lead);
     return true;
   } catch (erreur) {
-    // Stockage indisponible (quota, réseau) : on n'échoue jamais côté client.
     console.warn("[api/contact] lead non persisté :", erreur);
-    return `ERREUR: ${erreur instanceof Error ? erreur.message.slice(0, 250) : String(erreur).slice(0, 250)}`;
+    return false;
   }
+}
+
+/* Limite d'envois par IP (en mémoire, propre à chaque instance) : protège
+   le quota d'e-mails contre les envois répétés. */
+const LIMITE_ENVOIS = 5;
+const FENETRE_MS = 10 * 60 * 1000;
+const envois = new Map<string, number[]>();
+
+function limiteDepassee(ip: string): boolean {
+  const maintenant = Date.now();
+  const recents = (envois.get(ip) ?? []).filter((t) => maintenant - t < FENETRE_MS);
+  if (recents.length >= LIMITE_ENVOIS) return true;
+  envois.set(ip, [...recents, maintenant]);
+  if (envois.size > 1000) envois.clear();
+  return false;
 }
 
 /* Consultation des leads : GET /api/contact?key=<ADMIN_KEY>
@@ -169,6 +175,17 @@ export async function POST(requete: Request) {
     );
   }
 
+  const ip = requete.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "inconnue";
+  if (limiteDepassee(ip)) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message: `Trop d'envois rapprochés. Réessayez dans quelques minutes ou écrivez-nous sur WhatsApp au ${CONTACT_PHONE_DISPLAY}.`,
+      },
+      { status: 429 }
+    );
+  }
+
   const { type, nom, telephone, email, message, details } = resultat.data;
 
   const lead: Lead = {
@@ -191,16 +208,20 @@ export async function POST(requete: Request) {
     texte
   )}`;
 
-  const persiste = await saveLead(lead);
-  if (persiste !== true) {
-    // Le lead est au moins visible dans les logs de la fonction Netlify.
-    console.log("[api/contact] lead reçu (non persisté) :", JSON.stringify(lead));
-    return NextResponse.json({
-      ok: true,
-      whatsappUrl,
-      persiste: false,
-      debug: persiste,
-    });
+  const [enregistre, envoye] = await Promise.all([
+    saveLead(lead),
+    envoyerLeadParEmail(lead),
+  ]);
+  if (!enregistre && !envoye) {
+    // Dernier recours : la demande reste lisible dans les logs de la fonction.
+    console.log("[api/contact] lead reçu (ni enregistré ni envoyé) :", JSON.stringify(lead));
+    return NextResponse.json(
+      {
+        ok: false,
+        message: `Votre demande n'a pas pu être transmise. Écrivez-nous sur WhatsApp au ${CONTACT_PHONE_DISPLAY} ou à ${CONTACT_EMAIL}.`,
+      },
+      { status: 503 }
+    );
   }
-  return NextResponse.json({ ok: true, whatsappUrl, persiste: true });
+  return NextResponse.json({ ok: true, whatsappUrl });
 }

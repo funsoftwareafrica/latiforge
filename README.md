@@ -51,6 +51,19 @@ votre clé Gemini, `LLM_MODEL=gemini-3.6-flash` (ou laissez vide pour que la
 cascade démarre au plus brillant disponible : `gemini-4-neon →
 3.8-flash → 3.5-flash-lite`). Sans changement de code.
 
+## Demandes de contact et de devis
+
+`POST /api/contact` enregistre chaque demande (Vercel Blob si
+`BLOB_READ_WRITE_TOKEN` est défini) et l'envoie par e-mail via
+[Resend](https://resend.com). Si les deux échouent, le visiteur est invité à
+écrire sur WhatsApp ou par e-mail.
+
+| Variable         | Rôle |
+| ---------------- | ---- |
+| `RESEND_API_KEY` | Clé Resend, nécessaire pour recevoir les e-mails |
+| `LEADS_EMAIL`    | Destinataire (par défaut `CONTACT_EMAIL`). Sans domaine vérifié, ce doit être l'adresse du compte Resend |
+| `LEADS_FROM`     | Expéditeur, une fois un domaine vérifié |
+
 ## Assistant LATIFORGE AI
 
 `POST /api/assistant` — conseiller conversationnel (projets, devis, discussion
