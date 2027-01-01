@@ -96,23 +96,23 @@
 /* Palette sombre « braise » (le thème d'origine) */
 .dark {
   color-scheme: dark;
-  --background: oklch(0.14 0.008 270);
-  --foreground: oklch(0.93 0.006 85);
-  --card: oklch(0.185 0.012 270);
-  --card-foreground: oklch(0.93 0.006 85);
-  --popover: oklch(0.17 0.012 270);
-  --popover-foreground: oklch(0.93 0.006 85);
-  --primary: oklch(0.7 0.19 45);
+  --background: oklch(0.165 0.014 48);
+  --foreground: oklch(0.96 0.018 78);
+  --card: oklch(0.212 0.022 50);
+  --card-foreground: oklch(0.96 0.018 78);
+  --popover: oklch(0.2 0.022 50);
+  --popover-foreground: oklch(0.96 0.018 78);
+  --primary: oklch(0.75 0.175 55);
   --primary-foreground: oklch(0.15 0.02 45);
-  --secondary: oklch(0.25 0.015 270);
+  --secondary: oklch(0.27 0.025 52);
   --secondary-foreground: oklch(0.9 0.04 80);
-  --muted: oklch(0.23 0.012 270);
-  --muted-foreground: oklch(0.67 0.012 270);
+  --muted: oklch(0.245 0.02 50);
+  --muted-foreground: oklch(0.74 0.028 68);
   --accent: oklch(0.27 0.025 60);
   --accent-foreground: oklch(0.93 0.02 80);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.28 0.014 270);
-  --input: oklch(0.28 0.014 270);
+  --border: oklch(0.32 0.028 55);
+  --input: oklch(0.32 0.028 55);
   --ring: oklch(0.7 0.19 45);
   --chart-1: oklch(0.7 0.19 45);
   --chart-2: oklch(0.75 0.15 70);
@@ -586,4 +586,115 @@ html.dark ::-webkit-scrollbar-thumb {
     justify-content: center;
     gap: 0.75rem;
   }
+}
+
+/* ═══════════ Identité « forge » : titres, boutons, hero, ruban ═══════════ */
+h1, h2, h3 { font-family: var(--font-display), Georgia, serif; }
+h2 { letter-spacing: -0.015em; }
+
+[data-slot="button"] { border-radius: 999px; }
+[data-slot="button"].btn-shine {
+  background-image: linear-gradient(115deg, #ffd067, #ff8a1f 55%, #f4510b);
+  color: #1c0d03;
+  box-shadow: 0 8px 30px -6px #ff6a1a99;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+[data-slot="button"].btn-shine:hover { transform: translateY(-2px); box-shadow: 0 14px 40px -6px #ff6a1acc; }
+
+.forge { --p: 0; position: relative; height: 280vh; }
+.forge-ecran { position: sticky; top: 4rem; height: calc(100svh - 4rem); overflow: hidden; }
+.forge-braise {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 55% at 72% 62%, #ff6a1a, transparent 70%);
+  opacity: calc(0.08 + var(--p) * 0.22);
+}
+.forge-legende { animation: forge-monter 0.5s both; min-height: 3.5rem; }
+@keyframes forge-monter { from { opacity: 0; transform: translateY(14px); } }
+
+.forge-scene {
+  --fusion: clamp(0, calc((var(--p) - 0.12) * 1.8), 1);
+  position: relative; height: 100%; min-height: 0; container-type: size;
+}
+.forge-note {
+  position: absolute; left: 50%; top: 50%; z-index: 3; white-space: nowrap;
+  padding: 0.6rem 0.9rem; border-radius: 4px; font: italic 0.85rem Georgia, serif;
+  background: #fff3d6; color: #33240f; box-shadow: 0 14px 30px #0006;
+  translate:
+    calc(-50% + var(--x) * var(--x-echelle, 1) * 1cqw * (1 - var(--fusion)))
+    calc(-50% + var(--y) * 1cqh * (1 - var(--fusion)));
+  rotate: calc(var(--r) * (1 - var(--fusion)));
+  scale: calc(1 - var(--fusion) * 0.7);
+  opacity: calc((1 - var(--fusion)) * 4);
+}
+.forge-note span { display: block; font: 700 0.6rem system-ui, sans-serif; letter-spacing: 0.15em; text-transform: uppercase; color: #b4540f; }
+
+.forge-facture {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2;
+  width: min(22rem, 78cqw, 72cqh + 4rem); overflow: hidden;
+  border-radius: 18px; background: #eeebe5; color: #22170f;
+  box-shadow: 0 30px 80px -20px #000c, 0 0 calc(var(--fusion) * 70px) -10px #ff6a1a;
+}
+/* Le logo occupe la carte au départ, puis se range en en-tête. */
+.forge-logo { width: calc(100% - var(--fusion) * 48%); margin-inline: auto; }
+.forge-detail {
+  padding: 0 1.25rem; overflow: hidden;
+  max-height: calc(var(--fusion) * 18rem); opacity: var(--fusion);
+  padding-bottom: calc(var(--fusion) * 1rem);
+}
+.forge-detail li {
+  --l: clamp(0, calc((var(--p) - 0.35 - var(--i) * 0.08) * 8), 1);
+  display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0;
+  border-bottom: 1px dashed #22170f33; font-size: 0.85rem;
+  opacity: var(--l); translate: calc((1 - var(--l)) * 2rem) 0;
+}
+.forge-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 0.6rem; font-size: 0.85rem; }
+.forge-total strong { font: 700 1.25rem var(--font-display), Georgia, serif; color: #c2410c; }
+.forge-tampon {
+  --t: clamp(0, calc((var(--p) - 0.75) * 7), 1);
+  position: absolute; right: 0.75rem; top: 0.75rem; rotate: -12deg;
+  border: 3px double #15803d; color: #15803d; border-radius: 8px; padding: 0.2rem 0.6rem;
+  font-weight: 800; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+  opacity: var(--t); scale: calc(2.2 - var(--t) * 1.2);
+}
+.forge-defiler {
+  position: absolute; left: 0; right: 0; bottom: 0.6rem; display: flex; justify-content: center; gap: 0.4rem;
+  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted-foreground);
+  opacity: calc(1 - var(--p) * 6);
+}
+.forge-progression {
+  position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--p) * 100%);
+  background: linear-gradient(90deg, #ffd067, #f4510b);
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge { --p: 1; height: auto; }
+  .forge-ecran { position: static; height: auto; min-height: calc(100svh - 4rem); }
+  .forge-scene { min-height: 34rem; }
+  .forge-defiler { display: none; }
+}
+
+.ruban { overflow: hidden; padding: 1.5rem 0; rotate: -2deg; scale: 1.03; }
+.ruban-bande { display: flex; width: max-content; gap: 0.75rem; margin-bottom: 0.75rem; }
+.ruban-bande span {
+  border: 1px solid var(--border); border-radius: 999px; padding: 0.6rem 1.4rem;
+  font: italic 1.4rem var(--font-display), Georgia, serif; white-space: nowrap; background: var(--card);
+}
+.ruban-1 span:nth-child(odd), .ruban-0 span:nth-child(even) { color: var(--primary); }
+
+/* Animations liées au défilement : seulement si le navigateur les gère. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ruban-bande { animation: ruban-glisse linear both; animation-timeline: view(); }
+    .ruban-1 { animation-direction: reverse; }
+    @keyframes ruban-glisse { to { transform: translateX(-40%); } }
+    main > section:not(.forge) {
+      animation: forge-apparait linear both; animation-timeline: view(); animation-range: entry 0% entry 260px;
+    }
+    @keyframes forge-apparait { from { opacity: 0.1; translate: 0 48px; } }
+  }
+}
+
+main { overflow-x: clip; }
+@media (max-width: 1023px) {
+  /* Petits écrans : notes plus petites et moins écartées, sans débordement. */
+  .forge-note { font-size: 0.72rem; padding: 0.4rem 0.6rem; --x-echelle: 0.6; }
 }

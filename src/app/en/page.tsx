@@ -5,11 +5,12 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { ContactForm } from "@/components/contact-form";
 import { FaqSection } from "@/components/faq-section";
-import { LogoReveal } from "@/components/logo-reveal";
 import { InteractiveLab } from "@/components/interactive-lab";
 import { ProjectConfigurator } from "@/components/project-configurator";
 import { Founder } from "@/components/founder";
 import { Scene } from "@/components/scene";
+import { ForgeHero } from "@/components/forge-hero";
+import { Ruban } from "@/components/ruban";
 import { Markets } from "@/components/markets";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -17,12 +18,10 @@ import {
   AppWindow,
   ArrowRight,
   ArrowUpRight,
-  Check,
   Croissant,
   FileText,
   Calculator,
   ReceiptText,
-  Flame,
   Layers,
   Mail,
   MessageCircle,
@@ -107,83 +106,6 @@ function SectionHeader({
         <p className="mt-4 leading-relaxed text-muted-foreground">{subtitle}</p>
       ) : null}
     </div>
-  );
-}
-
-/* ══════════════════ 1. HERO ══════════════════ */
-function Hero() {
-  return (
-    <section className="relative overflow-hidden">
-      <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10" />
-
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 py-20 sm:px-6 md:grid-cols-2 md:py-28">
-        <div>
-          <Badge
-            variant="outline"
-            className="gap-2 border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary"
-          >
-            <Flame className="size-3.5" aria-hidden />
-            Business & accounting software agency
-          </Badge>
-
-          <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
-            Your operations and accounting,{" "}
-            <span className="text-gradient-forge">forged to fit.</span>
-          </h1>
-
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Latiforge builds business and accounting software for companies
-            in Niger and Belgium: invoicing, accounting, inventory and
-            reporting, adapted to your country&apos;s rules.
-          </p>
-
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Button asChild size="lg" className="btn-shine h-12 px-7 text-base font-semibold">
-              <a href="#contact">
-                Discuss your project
-                <ArrowRight className="size-4" aria-hidden />
-              </a>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="h-12 px-7 text-base"
-            >
-              <a href="#services">See our solutions</a>
-            </Button>
-          </div>
-
-          {/* Quick proof: understood in under ten seconds */}
-          <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-            {[
-              "SYSCOHADA and Belgian PCMN",
-              "Niger and Belgium VAT",
-              "Quote configured online",
-            ].map((proof) => (
-              <li key={proof} className="flex items-center gap-1.5">
-                <Check className="size-4 text-primary" aria-hidden />
-                {proof}
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-6 text-sm text-muted-foreground">
-            Based in Niamey, serving Niger and Belgium, and then the
-            world.
-          </p>
-        </div>
-
-        {/* Visual: animated monogram reveal (poster = static lockup) */}
-        <div className="relative">
-          <div className="ignition relative mx-auto w-full max-w-md overflow-hidden rounded-3xl bg-[#f5f1e8] ring-1 ring-primary/30 shadow-2xl shadow-primary/10">
-            <LogoReveal className="block h-auto w-full" />
-          </div>
-        </div>
-      </div>
-
-      <div aria-hidden className="divider-forge" />
-    </section>
   );
 }
 
@@ -631,7 +553,8 @@ export default function PageEn() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteNav home locale="en" />
       <main className="flex-1">
-        <Hero />
+        <ForgeHero locale="en" />
+        <Ruban locale="en" />
         <Scene locale="en" />
         <Markets locale="en" />
         <Services />

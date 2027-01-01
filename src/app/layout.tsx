@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Analytics } from "@vercel/analytics/react";
@@ -9,6 +9,12 @@ import { GITHUB_URL, SITE_URL } from "@/lib/site";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const fraunces = Fraunces({
+  variable: "--font-display",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 const geistMono = Geist_Mono({
@@ -36,7 +42,7 @@ const jsonLd = {
 /* Couleur d'interface mobile (barre navigateur) = fond du site.
    Elle est mise à jour dynamiquement par ThemeToggle au basculement. */
 export const viewport: Viewport = {
-  themeColor: "#faf7f1",
+  themeColor: "#130c08",
 };
 
 export const metadata: Metadata = {
@@ -87,16 +93,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" className="dark" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased bg-background text-foreground`}
       >
         {/* Anti-flash : applique le thème (localStorage ou système) avant
-            la première peinture. Le rendu serveur est le thème clair. */}
+            la première peinture. Le thème sombre est celui par défaut. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var t=localStorage.getItem('latiforge-theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',d?'#121317':'#faf7f1');}catch(e){}})();",
+              "(function(){try{var t=localStorage.getItem('latiforge-theme');var d=t!=='light';document.documentElement.classList.toggle('dark',d);var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',d?'#130c08':'#faf7f1');}catch(e){}})();",
           }}
         />
         <script

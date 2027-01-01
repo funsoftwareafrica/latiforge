@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
 /* Couleurs de barre de navigateur, synchronisées avec --background */
-const THEME_COLOR = { light: "#faf7f1", dark: "#121317" } as const;
+const THEME_COLOR = { light: "#faf7f1", dark: "#130c08" } as const;
 
 /* Le « store » est simplement la classe `dark` sur <html> ; les
    abonnés sont notifiés après chaque bascule. */
@@ -23,30 +23,13 @@ function syncMetaThemeColor(dark: boolean) {
 function subscribe(onChange: () => void) {
   listeners.add(onChange);
 
-  // Sans choix explicite en localStorage, on suit la préférence système,
-  // y compris à chaud (changement OS, réglage « crépuscule » automatique).
-  const mq = window.matchMedia("(prefers-color-scheme: dark)");
-  const onSystemChange = () => {
-    let hasChoice = false;
-    try {
-      hasChoice = Boolean(localStorage.getItem("latiforge-theme"));
-    } catch {
-      /* stockage indisponible : on suit le système */
-    }
-    if (hasChoice) return;
-    document.documentElement.classList.toggle("dark", mq.matches);
-    syncMetaThemeColor(mq.matches);
-    onChange();
-  };
-  mq.addEventListener("change", onSystemChange);
   return () => {
     listeners.delete(onChange);
-    mq.removeEventListener("change", onSystemChange);
   };
 }
 
 const getSnapshot = () => document.documentElement.classList.contains("dark");
-const getServerSnapshot = () => false; // rendu serveur = thème clair
+const getServerSnapshot = () => true; // rendu serveur = thème sombre
 
 /**
  * Bascule mode clair / mode sombre.
