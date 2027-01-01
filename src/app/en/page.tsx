@@ -318,6 +318,14 @@ function Products() {
                   </li>
                 ))}
               </ul>
+              <figure className="mt-5 border-l-2 border-primary pl-4">
+                <blockquote className="text-sm font-medium italic leading-relaxed">
+                  “Honestly, this restaurant app has become a daily habit. Orders go through in seconds, real-time tracking is reliable and the dishes always arrive hot. I recommend it without hesitation!”
+                </blockquote>
+                <figcaption className="mt-1.5 text-xs text-muted-foreground">
+                  The owner of La Caverne restaurant, Toulouse · translated from French
+                </figcaption>
+              </figure>
               <div className="mt-auto pt-7">
                 <Button asChild className="btn-shine">
                   <a href={BAOBAB_URL} target="_blank" rel="noopener noreferrer">
