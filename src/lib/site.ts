@@ -13,7 +13,6 @@ export const CONTACT_PHONE_DISPLAY =
 /** WhatsApp de l'agence — canal n°1 au Niger */
 export const WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "22791599100";
-export const FAKTI_URL = "https://fakti-eight.vercel.app";
 export const ANTELOPEPAY_URL = "https://antelope-pro.vercel.app/";
 /* L'app AntelopePay elle-même est la démo publique (pas de route /demo).
    UTM pour suivre le trafic envoyé par le site Latiforge. */
@@ -31,17 +30,6 @@ export const MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
 /** Lien WhatsApp avec message pré-rempli (utilisé par les CTA statiques) */
 export function whatsappUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-}
-
-/** Lien vers la démo Fakti avec suivi du tunnel (UTM) et pays pré-réglé */
-export function faktiDemoUrl(paysCode?: string): string {
-  const params = new URLSearchParams({
-    utm_source: "latiforge",
-    utm_medium: "calculateur-tva",
-    utm_campaign: "tunnel",
-  });
-  if (paysCode) params.set("pays", paysCode);
-  return `${FAKTI_URL}/demo?${params.toString()}`;
 }
 
 export const WHATSAPP_DEFAULT_URL = whatsappUrl(

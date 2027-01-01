@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Clock, Flame } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { MarkdownProse } from "@/components/blog/markdown-prose";
 import { articles, formaterDate, getArticle } from "@/lib/blog";
-import { FAKTI_URL } from "@/lib/site";
 
 /* ════════════════════════════════════════════════════════════
    Article de blog — v1.4. Génération statique (SSG) depuis
@@ -84,18 +83,12 @@ export default async function PageArticle({ params }: Props) {
               Passez à la pratique
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
-              Fakti applique tout ça automatiquement : numérotation
-              séquentielle, TVA des 8 pays UEMOA, relances structurées,
-              montants en FCFA. Testez la démo gratuite, sans inscription.
+              Latiforge développe des logiciels de facturation et de
+              comptabilité sur mesure : numérotation séquentielle, TVA par
+              pays, relances structurées. Parlons de votre besoin.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Button asChild className="btn-shine flex-1">
-                <a href={FAKTI_URL} target="_blank" rel="noopener noreferrer">
-                  Essayer Fakti gratuitement
-                  <ArrowUpRight className="size-4" aria-hidden />
-                </a>
-              </Button>
-              <Button asChild variant="outline" className="flex-1">
                 <a href="/devis">
                   Demander un devis
                   <ArrowRight className="size-4" aria-hidden />

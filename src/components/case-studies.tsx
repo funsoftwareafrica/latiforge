@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, CheckCircle2, Lightbulb, Wrench, AlertCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ANTELOPEPAY_DEMO_URL, FAKTI_URL } from "@/lib/site";
+import { ANTELOPEPAY_DEMO_URL } from "@/lib/site";
 
 /* ════════════════════════════════════════════════════════════
    ÉTUDES DE CAS — ce que chaque application résout réellement.
@@ -14,34 +14,14 @@ import { ANTELOPEPAY_DEMO_URL, FAKTI_URL } from "@/lib/site";
 const TEXTE = {
   fr: {
     label: "Études de cas",
-    title: "Des cas réels, du problème à la solution",
+    title: "Un cas réel, du problème à la solution",
     subtitle:
-      "Nos produits sont la meilleure preuve de ce que nous savons faire. Voici ce qu'ils résolvent, comment ils sont construits, et où les essayer.",
+      "Voici ce que résout l'un de nos produits, comment il est construit, et où l'essayer.",
     probleme: "Le problème",
     solution: "La solution développée",
     defis: "Les défis techniques surmontés",
     fonctionnalites: "Fonctionnalités réalisées",
     essayer: "Essayer la démo",
-    faktiTitre: "Fakti — la facturation sans friction",
-    faktiProbleme:
-      "Beaucoup de PME facturent encore à la main : documents Word ou papier, montants recalculés au crayon, paiements difficiles à suivre et relances qui n'arrivent jamais. Résultat : des encaissements lents et des malentendus avec les clients.",
-    faktiSolution:
-      "Fakti regroupe devis, factures et encaissements dans une application web simple, pensée pour le FCFA. Le dirigeant crée un document professionnel en quelques minutes, suit chaque paiement et relance automatiquement les clients en retard.",
-    faktiDefis: [
-      "Produire des factures PDF fidèles et prêtes à envoyer, directement depuis le navigateur.",
-      "Modéliser une TVA paramétrable : les taux et mentions changent selon les pays et les régimes.",
-      "Rendre l'application légère et installable sur un téléphone (PWA), utilisable sur des connexions lentes.",
-    ],
-    faktiStatuts: ["SaaS · Facturation", "En ligne"],
-    faktiFonctionnalites: [
-      "Devis & factures PDF",
-      "Suivi des encaissements",
-      "Relances automatiques",
-      "TVA paramétrable",
-      "Export des données",
-      "Installable (PWA)",
-      "Démo publique sans inscription",
-    ],
     apTitre: "AntelopePay — la visibilité sur les flux financiers",
     apProbleme:
       "Quand les paiements arrivent par plusieurs canaux — espèces, mobile money, virements — le rapprochement se fait à la main. Difficile de savoir qui a payé quoi et quand, et le tableau de bord de l'activité reste flou.",
@@ -64,34 +44,14 @@ const TEXTE = {
   },
   en: {
     label: "Case studies",
-    title: "Real cases, from problem to solution",
+    title: "A real case, from problem to solution",
     subtitle:
-      "Our products are the best proof of what we can do. Here is what they solve, how they are built, and where to try them.",
+      "Here is what one of our products solves, how it is built, and where to try it.",
     probleme: "The problem",
     solution: "The developed solution",
     defis: "Technical challenges overcome",
     fonctionnalites: "Delivered features",
     essayer: "Try the demo",
-    faktiTitre: "Fakti — frictionless invoicing",
-    faktiProbleme:
-      "Many SMEs still invoice by hand: Word or paper documents, amounts recalculated with a pencil, payments that are hard to track and reminders that never arrive. The result: slow collections and misunderstandings with clients.",
-    faktiSolution:
-      "Fakti brings quotes, invoices and collections together in a simple web application, designed for FCFA. The business owner creates a professional document in minutes, tracks every payment and automatically reminds late clients.",
-    faktiDefis: [
-      "Producing accurate, ready-to-send PDF invoices directly in the browser.",
-      "Modelling configurable VAT: rates and mentions change per country and regime.",
-      "Making the application light and installable on a phone (PWA), usable on slow connections.",
-    ],
-    faktiStatuts: ["SaaS · Invoicing", "Online"],
-    faktiFonctionnalites: [
-      "Quotes & PDF invoices",
-      "Collections tracking",
-      "Automatic reminders",
-      "Configurable VAT",
-      "Data export",
-      "Installable (PWA)",
-      "Public demo, no sign-up",
-    ],
     apTitre: "AntelopePay — visibility over financial flows",
     apProbleme:
       "When payments arrive through several channels — cash, mobile money, transfers — reconciliation is done by hand. It is hard to know who paid what and when, and the business dashboard stays blurry.",
@@ -138,7 +98,6 @@ function BlocCase({
 
 function EtudeCas({
   t,
-  cas,
   image,
   imageAlt,
   titre,
@@ -152,7 +111,6 @@ function EtudeCas({
   inverse,
 }: {
   t: TexteCase;
-  cas: "fakti" | "antelopepay";
   image: string;
   imageAlt: string;
   titre: string;
@@ -233,7 +191,7 @@ function EtudeCas({
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-4">
-            <Button asChild variant={cas === "fakti" ? "default" : "outline"}>
+            <Button asChild variant="default">
               <a href={ctaHref} target="_blank" rel="noopener noreferrer">
                 {t.essayer}
                 <ArrowUpRight className="size-4" aria-hidden />
@@ -267,21 +225,6 @@ export function CaseStudies({ locale = "fr" }: { locale?: "fr" | "en" }) {
         <div className="space-y-8">
           <EtudeCas
             t={t}
-            cas="fakti"
-            image="/produits/fakti-capture.png"
-            imageAlt="Capture d'écran de la démo Fakti — interface de facturation"
-            titre={t.faktiTitre}
-            probleme={t.faktiProbleme}
-            solution={t.faktiSolution}
-            defis={t.faktiDefis}
-            statuts={t.faktiStatuts}
-            fonctionnalites={t.faktiFonctionnalites}
-            ctaHref={`${FAKTI_URL}/demo?utm_source=latiforge&utm_medium=etudes-de-cas&utm_campaign=demo`}
-            inverse={false}
-          />
-          <EtudeCas
-            t={t}
-            cas="antelopepay"
             image="/produits/antelopepay-capture.png"
             imageAlt="Capture d'écran de la démo AntelopePay — gestion des encaissements"
             titre={t.apTitre}

@@ -4,7 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Analytics } from "@vercel/analytics/react";
 import { LocaleLangSync } from "@/components/locale-lang-sync";
-import { FAKTI_URL, GITHUB_URL, SITE_URL } from "@/lib/site";
+import { GITHUB_URL, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,9 +18,9 @@ const geistMono = Geist_Mono({
 
 /* Métadonnées par défaut (sous-pages) — source unique : src/lib/site.ts.
    Les homes /fr et /en définissent leurs propres métadonnées SEO. */
-const SITE_TITLE = "Latiforge — Studio logiciel : fintech, SaaS & logiciels métier";
+const SITE_TITLE = "Latiforge — Logiciels métier et comptables, Niger & Belgique";
 const SITE_DESCRIPTION =
-  "Latiforge conçoit des applications web, des plateformes SaaS et des logiciels métier sur mesure. Studio logiciel indépendant basé à Niamey, disponible pour des projets à distance en Europe et à l'international.";
+  "Latiforge crée des logiciels métier et comptables sur mesure pour les entreprises du Niger et de Belgique, puis du monde entier.";
 
 /* Données structurées pour Google (SEO) — anonymat respecté : email + URL uniquement */
 const jsonLd = {
@@ -30,7 +30,7 @@ const jsonLd = {
   url: SITE_URL,
   email: "latiforgedev@gmail.com",
   description: SITE_DESCRIPTION,
-  sameAs: [GITHUB_URL, FAKTI_URL],
+  sameAs: [GITHUB_URL],
 };
 
 /* Couleur d'interface mobile (barre navigateur) = fond du site.
@@ -52,7 +52,9 @@ export const metadata: Metadata = {
     "logiciel métier",
     "application web sur mesure",
     "AntelopePay",
-    "Fakti",
+    "logiciel comptable",
+    "Niger",
+    "Belgique",
     "Next.js",
   ],
   openGraph: {
@@ -67,7 +69,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Latiforge — studio logiciel : fintech, SaaS & logiciels métier",
+        alt: "Latiforge — logiciels métier et comptables",
       },
     ],
   },

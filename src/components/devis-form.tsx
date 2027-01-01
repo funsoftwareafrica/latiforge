@@ -61,7 +61,7 @@ export function DevisForm() {
   const [succes, setSucces] = useState<{ whatsappUrl: string } | null>(null);
   const [erreurEnvoi, setErreurEnvoi] = useState<string | null>(null);
 
-  /* Tunnel réel Fakti → devis : ?org=<entreprise>&source=fakti pré-remplit
+  /* Lien entrant : ?org=<entreprise>&source=<origine> pré-remplit
      la demande et trace l'origine du lead (aucune donnée inventée). */
   const [origine, setOrigine] = useState<{
     entreprise?: string;
@@ -83,7 +83,7 @@ export function DevisForm() {
           c.message.trim().length === 0
             ? {
                 ...c,
-                message: `Bonjour Latiforge, nous sommes ${nomPropre}. Nous utilisons Fakti pour notre facturation et souhaitons un outil métier sur mesure.`,
+                message: `Bonjour Latiforge, nous sommes ${nomPropre}. Nous souhaitons un logiciel métier ou comptable sur mesure.`,
               }
             : c
         );

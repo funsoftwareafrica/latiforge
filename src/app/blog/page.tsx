@@ -13,7 +13,7 @@ import { articles, formaterDate } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "Blog Latiforge — facturation, TVA UEMOA et gestion pour PME",
   description:
-    "Conseils concrets pour les PME de la zone UEMOA : factures conformes, TVA par pays, relances d'impayés, outils métier. Par Latiforge, studio logiciel (Niamey, Niger).",
+    "Conseils concrets pour les PME de la zone UEMOA : factures conformes, TVA par pays, relances d'impayés, outils métier. Par Latiforge, logiciels métier et comptables (Niamey, Niger).",
   alternates: { canonical: "/blog" },
 };
 

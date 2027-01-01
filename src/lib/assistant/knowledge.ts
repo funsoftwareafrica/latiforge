@@ -18,21 +18,6 @@ export type Produit = {
 const PRODUITS: Record<Locale, Produit[]> = {
   fr: [
     {
-      nom: "Fakti",
-      categorie: "SaaS · Facturation",
-      statut: "En ligne (démo publique, sans inscription)",
-      description:
-        "Simplifie la gestion des devis, des factures et des encaissements pour les petites et moyennes entreprises.",
-      fonctionnalites: [
-        "Devis & factures PDF",
-        "Suivi des encaissements",
-        "Relances automatiques",
-        "TVA paramétrable",
-        "Export des données",
-        "Installable (PWA)",
-      ],
-    },
-    {
       nom: "AntelopePay",
       categorie: "Fintech · Gestion des paiements",
       statut: "Déployé en démonstration (déploiement progressif)",
@@ -64,21 +49,6 @@ const PRODUITS: Record<Locale, Produit[]> = {
     },
   ],
   en: [
-    {
-      nom: "Fakti",
-      categorie: "SaaS · Invoicing",
-      statut: "Live (public demo, no sign-up)",
-      description:
-        "Simplifies quotes, invoices and payment tracking for small and medium businesses.",
-      fonctionnalites: [
-        "Quotes & PDF invoices",
-        "Payment tracking",
-        "Automatic reminders",
-        "Configurable VAT",
-        "Data export",
-        "Installable (PWA)",
-      ],
-    },
     {
       nom: "AntelopePay",
       categorie: "Fintech · Payment management",
@@ -117,7 +87,8 @@ const SERVICES: Record<Locale, string[]> = {
     "Création de sites web professionnels (vitrine, e-commerce)",
     "Développement d'applications web sur mesure",
     "Applications mobiles Android et iOS (Flutter) et PWA",
-    "Logiciels de gestion sur mesure (facturation, stocks, suivi d'activité)",
+    "Logiciels comptables (SYSCOHADA, PCMN belge)",
+    "Logiciels métier sur mesure (facturation, stocks, suivi d'activité)",
     "Plateformes SaaS (comptes utilisateurs, permissions, abonnements)",
     "Solutions fintech (suivi des encaissements, rapprochement, reporting)",
     "Intelligence artificielle et automatisation des tâches répétitives",
@@ -127,7 +98,8 @@ const SERVICES: Record<Locale, string[]> = {
     "Professional website creation (showcase, e-commerce)",
     "Custom web application development",
     "Android and iOS mobile apps (Flutter) and PWAs",
-    "Custom management software (invoicing, inventory, activity tracking)",
+    "Accounting software (SYSCOHADA, Belgian PCMN)",
+    "Custom business software (invoicing, inventory, activity tracking)",
     "SaaS platforms (user accounts, permissions, subscriptions)",
     "Fintech solutions (collections tracking, reconciliation, reporting)",
     "Artificial intelligence and automation of repetitive tasks",
@@ -226,7 +198,7 @@ const FAQ: Record<Locale, { question: string; reponse: string }[]> = {
     {
       question: "Types de logiciels",
       reponse:
-        "Applications web sur mesure, plateformes SaaS, logiciels de gestion (facturation, stocks, suivi d'activité), automatisation, tableaux de bord et solutions de suivi financier. Fakti et AntelopePay illustrent ces domaines.",
+        "Applications web sur mesure, plateformes SaaS, logiciels de gestion (facturation, stocks, suivi d'activité), automatisation, tableaux de bord et solutions de suivi financier. Logiciels comptables et métier en priorité.",
     },
     {
       question: "Paiements",
@@ -251,7 +223,7 @@ const FAQ: Record<Locale, { question: string; reponse: string }[]> = {
     {
       question: "Tester les produits",
       reponse:
-        "Fakti et AntelopePay sont en démonstration gratuite en ligne, sans inscription. Pour un logiciel métier sur mesure, une démonstration personnalisée est organisée sur demande.",
+        "AntelopePay est en démonstration gratuite en ligne, sans inscription. Pour un logiciel métier sur mesure, une démonstration personnalisée est organisée sur demande.",
     },
     {
       question: "Démarrer un projet",
@@ -278,7 +250,7 @@ const FAQ: Record<Locale, { question: string; reponse: string }[]> = {
     {
       question: "Software types",
       reponse:
-        "Custom web applications, SaaS platforms, management software (invoicing, inventory, activity tracking), automation, dashboards and financial tracking solutions. Fakti and AntelopePay illustrate these areas.",
+        "Custom web applications, SaaS platforms, management software (invoicing, inventory, activity tracking), automation, dashboards and financial tracking solutions. Accounting and business software come first.",
     },
     {
       question: "Payments",
@@ -303,7 +275,7 @@ const FAQ: Record<Locale, { question: string; reponse: string }[]> = {
     {
       question: "Trying the products",
       reponse:
-        "Fakti and AntelopePay are available as free online demos, no sign-up. For custom business software, a personalized demo is arranged on request.",
+        "AntelopePay is available as a free online demo, no sign-up. For custom business software, a personalized demo is arranged on request.",
     },
     {
       question: "Starting a project",
@@ -316,14 +288,14 @@ const FAQ: Record<Locale, { question: string; reponse: string }[]> = {
 /* Positionnement et coordonnées — identiques dans les deux langues */
 const POSITIONNEMENT = {
   fr: {
-    qui: "Latiforge est un studio logiciel indépendant basé à Niamey, au Niger, porté par son fondateur Hamadou Ali Abdoul Latif (Master 2 génie logiciel). Interlocuteur direct, expertise technique, solutions construites avec exigence.",
-    marche: "Clients au Niger et à l'international (Belgique, France, Europe). Travail à distance en visioconférence, échanges en français ou en anglais.",
+    qui: "Latiforge est une agence de création de logiciels métier et comptables basée à Niamey, au Niger, porté par son fondateur Hamadou Ali Abdoul Latif (Master 2 génie logiciel). Interlocuteur direct, expertise technique, solutions construites avec exigence.",
+    marche: "Marchés prioritaires : Niger (SYSCOHADA, TVA 19 %, FCFA) et Belgique (PCMN, TVA 21/12/6 %, euros, facturation électronique Peppol), puis le monde. Travail à distance en visioconférence, échanges en français ou en anglais.",
     stack: "Next.js, React, TypeScript, PostgreSQL, Prisma, Flutter, PWA, intelligence artificielle appliquée.",
     contact: "E-mail latiforgedev@gmail.com, WhatsApp +227 91 59 91 00. Le configurateur du site transmet une demande structurée.",
   },
   en: {
-    qui: "Latiforge is an independent software studio based in Niamey, Niger, led by its founder Hamadou Ali Abdoul Latif (Master's in software engineering). A direct point of contact, technical expertise, solutions built with care.",
-    marche: "Clients in Niger and internationally (Belgium, France, Europe). Remote work via video calls, in French or English.",
+    qui: "Latiforge is a business and accounting software agency based in Niamey, Niger, led by its founder Hamadou Ali Abdoul Latif (Master's in software engineering). A direct point of contact, technical expertise, solutions built with care.",
+    marche: "Priority markets: Niger (SYSCOHADA, 19% VAT, FCFA) and Belgium (PCMN, 21/12/6% VAT, euros, Peppol e-invoicing), then the world. Remote work via video calls, in French or English.",
     stack: "Next.js, React, TypeScript, PostgreSQL, Prisma, Flutter, PWA, applied artificial intelligence.",
     contact: "E-mail latiforgedev@gmail.com, WhatsApp +227 91 59 91 00. The site's configurator sends a structured request.",
   },

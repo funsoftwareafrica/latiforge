@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Calculator } from "lucide-react";
+import { Calculator } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -14,30 +14,35 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { faktiDemoUrl } from "@/lib/site";
 
-/* Les 8 pays de l'UEMOA et leur taux de TVA standard.
-   `code` = code UEMOA partagé avec Fakti (pré-réglage réel de la démo). */
+/* Belgique (taux normal et réduits) et les 8 pays de l'UEMOA. */
 const PAYS = [
-  { nom: "Niger", code: "NE", taux: 19 },
-  { nom: "Bénin", code: "BJ", taux: 18 },
-  { nom: "Burkina Faso", code: "BF", taux: 18 },
-  { nom: "Côte d'Ivoire", code: "CI", taux: 18 },
-  { nom: "Guinée-Bissau", code: "GW", taux: 17 },
-  { nom: "Mali", code: "ML", taux: 18 },
-  { nom: "Sénégal", code: "SN", taux: 18 },
-  { nom: "Togo", code: "TG", taux: 18 },
+  { nom: "Niger", taux: 19, devise: "FCFA" },
+  { nom: "Belgique — taux normal", taux: 21, devise: "€" },
+  { nom: "Belgique — taux intermédiaire", taux: 12, devise: "€" },
+  { nom: "Belgique — taux réduit", taux: 6, devise: "€" },
+  { nom: "Bénin", taux: 18, devise: "FCFA" },
+  { nom: "Burkina Faso", taux: 18, devise: "FCFA" },
+  { nom: "Côte d'Ivoire", taux: 18, devise: "FCFA" },
+  { nom: "Guinée-Bissau", taux: 17, devise: "FCFA" },
+  { nom: "Mali", taux: 18, devise: "FCFA" },
+  { nom: "Sénégal", taux: 18, devise: "FCFA" },
+  { nom: "Togo", taux: 18, devise: "FCFA" },
 ] as const;
 
 type Mode = "ht-vers-ttc" | "ttc-vers-ht";
 
-const formatFcfa = new Intl.NumberFormat("fr-FR", {
-  maximumFractionDigits: 0,
-});
+/* FCFA : montants entiers ; euros : au centime. */
+function formater(montant: number, devise: "FCFA" | "€") {
+  const decimales = devise === "€" ? 2 : 0;
+  return `${new Intl.NumberFormat("fr-FR", {
+    minimumFractionDigits: decimales,
+    maximumFractionDigits: decimales,
+  }).format(montant)} ${devise}`;
+}
 
 /**
- * Calculateur TVA UEMOA v1.4 — calcul en direct, montants en FCFA
- * entiers (aucune décimale), HT ↔ TTC selon le pays choisi.
+ * Calculateur TVA — calcul en direct, HT ↔ TTC selon le pays choisi.
  */
 export function TvaCalculator() {
   const [montantSaisi, setMontantSaisi] = useState("");
@@ -45,21 +50,23 @@ export function TvaCalculator() {
   const [mode, setMode] = useState<Mode>("ht-vers-ttc");
 
   const paysChoisi = PAYS.find((p) => p.nom === pays) ?? PAYS[0];
-  const taux = paysChoisi.taux;
+  const { taux, devise } = paysChoisi;
 
   const resultat = useMemo(() => {
     const montant = Number(montantSaisi.replace(",", "."));
     if (!Number.isFinite(montant) || montant <= 0) return null;
 
+    const pas = devise === "€" ? 100 : 1;
+    const arrondir = (n: number) => Math.round(n * pas) / pas;
     if (mode === "ht-vers-ttc") {
-      const ht = Math.round(montant);
-      const tva = Math.round((ht * taux) / 100);
-      return { ht, tva, ttc: ht + tva };
+      const ht = arrondir(montant);
+      const tva = arrondir((ht * taux) / 100);
+      return { ht, tva, ttc: arrondir(ht + tva) };
     }
-    const ttc = Math.round(montant);
-    const ht = Math.round(ttc / (1 + taux / 100));
-    return { ht, tva: ttc - ht, ttc };
-  }, [montantSaisi, taux, mode]);
+    const ttc = arrondir(montant);
+    const ht = arrondir(ttc / (1 + taux / 100));
+    return { ht, tva: arrondir(ttc - ht), ttc };
+  }, [montantSaisi, taux, devise, mode]);
 
   return (
     <Card className="rounded-2xl border border-border/70 bg-card">
@@ -79,14 +86,14 @@ export function TvaCalculator() {
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="tva-montant">
-              Montant {mode === "ht-vers-ttc" ? "hors taxes" : "toutes taxes"} (FCFA)
+              Montant {mode === "ht-vers-ttc" ? "hors taxes" : "toutes taxes"} ({devise})
             </Label>
             <Input
               id="tva-montant"
               type="number"
               inputMode="numeric"
               min={0}
-              step={1}
+              step={devise === "€" ? 0.01 : 1}
               placeholder="Ex. 250 000"
               value={montantSaisi}
               onChange={(e) => setMontantSaisi(e.target.value)}
@@ -121,7 +128,7 @@ export function TvaCalculator() {
               <div className="flex items-center justify-between gap-4">
                 <dt className="text-muted-foreground">Montant HT</dt>
                 <dd className="font-semibold tabular-nums">
-                  {formatFcfa.format(resultat.ht)} FCFA
+                  {formater(resultat.ht, devise)}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4">
@@ -129,7 +136,7 @@ export function TvaCalculator() {
                   TVA ({taux} % · {paysChoisi.nom})
                 </dt>
                 <dd className="font-semibold tabular-nums text-primary">
-                  {formatFcfa.format(resultat.tva)} FCFA
+                  {formater(resultat.tva, devise)}
                 </dd>
               </div>
               <div
@@ -139,7 +146,7 @@ export function TvaCalculator() {
               <div className="flex items-center justify-between gap-4">
                 <dt className="font-medium">Montant TTC</dt>
                 <dd className="text-lg font-bold tabular-nums sm:text-xl">
-                  {formatFcfa.format(resultat.ttc)} FCFA
+                  {formater(resultat.ttc, devise)}
                 </dd>
               </div>
             </dl>
@@ -157,30 +164,17 @@ export function TvaCalculator() {
             Bon à savoir
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            La TVA est un impôt sur la consommation appliqué dans les 8 pays de
-            l&apos;UEMOA. Le taux standard varie d&apos;un pays à
-            l&apos;autre — de 17 % (Guinée-Bissau) à 19 % (Niger) — il faut
-            donc toujours appliquer le taux du pays où la vente a lieu.
-            Certains biens et services (produits de première nécessité,
-            équipements agricoles…) bénéficient de taux réduits ou
-            d&apos;exonérations selon la législation nationale. Ceci est une
-            simulation indicative, pas un conseil fiscal.
+            Appliquez le taux du pays où la vente est imposable. Au Niger,
+            le taux standard est de 19 % ; en Belgique, le taux normal est de
+            21 %, avec des taux réduits de 12 % et 6 % pour certains biens et
+            services. Ceci est une simulation indicative, pas un conseil
+            fiscal.
           </p>
         </aside>
 
         {/* CTA */}
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button asChild className="btn-shine flex-1">
-            <a
-              href={faktiDemoUrl(paysChoisi.code)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Facturez avec Fakti — TVA {paysChoisi.nom} déjà réglée
-              <ArrowUpRight className="size-4" aria-hidden />
-            </a>
-          </Button>
-          <Button asChild variant="outline" className="flex-1">
             <a href="/devis">Demander un devis Latiforge</a>
           </Button>
         </div>

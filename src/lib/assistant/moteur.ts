@@ -352,7 +352,7 @@ function propositionsSuivantes(etat: Etat, locale: Locale): string[] {
 const FAQ_PAR_CLE = {
   fr: {
     "Qui est Latiforge":
-      "Latiforge est un studio logiciel indépendant basé à Niamey, au Niger, fondé par Hamadou Ali Abdoul Latif (Master 2 génie logiciel). L'équipe développe des sites web, des applications web et mobiles, des logiciels de gestion sur mesure, des plateformes SaaS et des solutions fintech et IA, pour des clients au Niger et en Europe (Belgique, France).",
+      "Latiforge est une agence de création de logiciels métier et comptables basée à Niamey, au Niger, fondée par Hamadou Ali Abdoul Latif (Master 2 génie logiciel). Elle sert d'abord le Niger (SYSCOHADA) et la Belgique (PCMN), puis le monde.",
     Salutation:
       "Bonjour et bienvenue, ravi de vous rencontrer !",
     "Devis et tarifs":
@@ -370,15 +370,15 @@ const FAQ_PAR_CLE = {
     "Data security":
       "Bonnes pratiques du métier : HTTPS, comptes individuels protégés, mots de passe chiffrés, sauvegardes régulières, export des données. Aucune certification revendiquée ; les exigences particulières (données de santé, RGPD) sont discutées dès le cadrage.",
     "Trying the products":
-      "Fakti et AntelopePay sont en démonstration gratuite en ligne, sans inscription. Pour un logiciel métier sur mesure, une démonstration personnalisée est organisée sur demande.",
+      "AntelopePay est en démonstration gratuite en ligne, sans inscription. Pour un logiciel métier sur mesure, une démonstration personnalisée est organisée sur demande.",
     "Starting a project":
       "Décrire le besoin en quelques lignes (formulaire, e-mail ou WhatsApp), convenir d'un premier échange (visio ou appel), puis recevoir une proposition claire : périmètre, délai, budget.",
     "Software types":
-      "Applications web sur mesure, plateformes SaaS, logiciels de gestion (facturation, stocks, suivi d'activité), automatisation, tableaux de bord et solutions de suivi financier. Fakti et AntelopePay illustrent ces domaines.",
+      "Applications web sur mesure, plateformes SaaS, logiciels de gestion (facturation, stocks, suivi d'activité), automatisation, tableaux de bord et solutions de suivi financier. Les logiciels comptables et métier sont notre priorité.",
   },
   en: {
     "Qui est Latiforge":
-      "Latiforge is an independent software studio based in Niamey, Niger, founded by Hamadou Ali Abdoul Latif (Master's in software engineering). The team builds websites, web and mobile applications, custom management software, SaaS platforms and fintech/AI solutions, for clients in Niger and Europe (Belgium, France).",
+      "Latiforge is a business and accounting software agency based in Niamey, Niger, founded by Hamadou Ali Abdoul Latif (Master's in software engineering). It serves Niger (SYSCOHADA) and Belgium (PCMN) first, then the world.",
     Salutation:
       "Hello and welcome, great to meet you!",
     "Devis et tarifs":
@@ -396,10 +396,10 @@ const FAQ_PAR_CLE = {
     "Data security":
       "Industry best practices: HTTPS, protected individual accounts, hashed passwords, regular backups, data export. No certification is claimed; specific requirements (health data, GDPR) are discussed during scoping.",
     "Trying the products":
-      "Fakti and AntelopePay are available as free online demos, no sign-up. For custom business software, a personalized demo is arranged on request.",
+      "AntelopePay is available as a free online demo, no sign-up. For custom business software, a personalized demo is arranged on request.",
     "Starting a project":
       "Describe the need in a few lines (form, e-mail or WhatsApp), agree on a first conversation (video call or phone), then receive a clear proposal: scope, timeline, budget.",
     "Software types":
-      "Custom web applications, SaaS platforms, management software (invoicing, inventory, activity tracking), automation, dashboards and financial tracking solutions. Fakti and AntelopePay illustrate these areas.",
+      "Custom web applications, SaaS platforms, management software (invoicing, inventory, activity tracking), automation, dashboards and financial tracking solutions. Accounting and business software are our priority.",
   },
 } as const;

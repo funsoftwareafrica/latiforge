@@ -11,9 +11,9 @@ import { TvaCalculator } from "@/components/outils/tva-calculator";
    ════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  title: "Calculatrice TVA UEMOA gratuite (8 pays) — Latiforge",
+  title: "Calculatrice TVA gratuite : Niger, Belgique, UEMOA — Latiforge",
   description:
-    "Calculez la TVA en un clic dans les 8 pays de l'UEMOA : Niger 19 %, Bénin 18 %, Sénégal 18 %, Côte d'Ivoire 18 %… Montants HT, TVA et TTC en FCFA, sans inscription. Un outil gratuit de l'agence Latiforge.",
+    "Calculez la TVA en un clic : Belgique (21, 12, 6 %), Niger (19 %) et les autres pays de l'UEMOA. Montants HT, TVA et TTC, sans inscription.",
   alternates: { canonical: "/outils/tva" },
 };
 
@@ -28,11 +28,11 @@ export default function PageOutilTva() {
               Outil gratuit
             </p>
             <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              Calculatrice TVA UEMOA
+              Calculatrice TVA
             </h1>
             <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted-foreground">
-              Les taux des 8 pays de l&apos;union, un montant, un résultat
-              immédiat. Sans inscription, en FCFA entiers.
+              Belgique, Niger et pays de l&apos;UEMOA : un montant, un
+              résultat immédiat, sans inscription.
             </p>
             <p className="mt-4 inline-flex items-center gap-2 text-xs text-muted-foreground">
               <Flame className="size-3.5 text-primary" aria-hidden />

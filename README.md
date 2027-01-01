@@ -1,7 +1,7 @@
 # Latiforge — Site vitrine + assistant IA
 
-> **Forging digital products.** Latiforge conçoit des applications web sur
-> mesure pour les PME : facturation, gestion, tableaux de bord.
+> **Forging digital products.** Latiforge crée des logiciels métier et
+> comptables sur mesure pour le Niger, la Belgique, puis le monde.
 
 Site vitrine officiel de la marque Latiforge, avec assistant conversationnel
 IA (LATIFORGE AI), devis en ligne, blog et outils. Une stack moderne, un

@@ -24,9 +24,9 @@ const TEXTE = {
     promesse:
       "Un interlocuteur direct. Une expertise technique. Des solutions construites avec exigence.",
     paragraphes: [
-      "Je suis le fondateur de Latiforge, un studio logiciel indépendant basé à Niamey, au Niger.",
+      "Je suis le fondateur de Latiforge, une agence de logiciels métier et comptables basée à Niamey, au Niger.",
       "Actuellement en Master 2 génie logiciel, je conçois et développe des applications web, des plateformes SaaS et des logiciels métier.",
-      "À travers Latiforge, mon ambition est de créer des solutions numériques fiables, intuitives et durables, capables de répondre aux besoins réels des entreprises, au Niger comme à l'international.",
+      "À travers Latiforge, mon ambition est de créer des solutions numériques fiables, intuitives et durables, capables de répondre aux besoins réels des entreprises, au Niger, en Belgique et ailleurs.",
       "Je privilégie une approche fondée sur la qualité technique, la transparence et la collaboration directe avec chaque client.",
     ],
     expertiseLabel: "Domaines d'expertise",
@@ -49,9 +49,9 @@ const TEXTE = {
     promesse:
       "A direct point of contact. Technical expertise. Solutions built with care.",
     paragraphes: [
-      "I am the founder of Latiforge, an independent software studio based in Niamey, Niger.",
+      "I am the founder of Latiforge, a business and accounting software agency based in Niamey, Niger.",
       "Currently completing a Master's degree in software engineering, I design and build web applications, SaaS platforms and business software.",
-      "Through Latiforge, my ambition is to create reliable, intuitive and long-lasting digital solutions that meet the real needs of businesses, in Niger and internationally.",
+      "Through Latiforge, my ambition is to create reliable, intuitive and long-lasting digital solutions that meet the real needs of businesses, in Niger, Belgium and beyond.",
       "I favour an approach built on technical quality, transparency and direct collaboration with every client.",
     ],
     expertiseLabel: "Areas of expertise",

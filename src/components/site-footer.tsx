@@ -2,7 +2,6 @@ import Image from "next/image";
 import {
   ANTELOPEPAY_DEMO_URL,
   ANTELOPEPAY_URL,
-  FAKTI_URL,
   GITHUB_URL,
   LINKEDIN_URL,
   MAILTO,
@@ -32,11 +31,9 @@ export function LinkedinIcon({ className }: { className?: string }) {
 const TEXTE = {
   fr: {
     baseline:
-      "Studio logiciel indépendant. Nous concevons des plateformes fintech, des SaaS et des logiciels métier — et nous éditons les nôtres : Fakti et AntelopePay.",
+      "Agence de création de logiciels métier et comptables, pour le Niger, la Belgique et le monde.",
     produits: "Produits",
-    fakti: "Fakti — facturation",
     antelopepay: "AntelopePay — paiements",
-    demoFakti: "Démo Fakti",
     demoAp: "Démo AntelopePay",
     studio: "Studio",
     services: "Services",
@@ -44,7 +41,7 @@ const TEXTE = {
     fondateur: "Le fondateur",
     apropos: "À propos",
     blog: "Blog",
-    tva: "Outil TVA UEMOA",
+    tva: "Calculatrice TVA",
     devis: "Démarrer un projet",
     devisHref: "/devis",
     contact: "Contact",
@@ -54,11 +51,9 @@ const TEXTE = {
   },
   en: {
     baseline:
-      "Independent software studio. We design fintech platforms, SaaS products and business tools — and we build our own: Fakti and AntelopePay.",
+      "Business and accounting software agency, for Niger, Belgium and the world.",
     produits: "Products",
-    fakti: "Fakti — invoicing",
     antelopepay: "AntelopePay — payments",
-    demoFakti: "Fakti demo",
     demoAp: "AntelopePay demo",
     studio: "Studio",
     services: "Services",
@@ -66,7 +61,7 @@ const TEXTE = {
     fondateur: "The founder",
     apropos: "About",
     blog: "Blog",
-    tva: "UEMOA VAT tool",
+    tva: "VAT calculator",
     devis: "Start a project",
     devisHref: "/en#contact",
     contact: "Contact",
@@ -87,8 +82,6 @@ function colonnes(
     {
       titre: t.produits,
       liens: [
-        { label: t.fakti, href: FAKTI_URL, externe: true },
-        { label: t.demoFakti, href: `${FAKTI_URL}/demo`, externe: true },
         { label: t.antelopepay, href: ANTELOPEPAY_URL, externe: true },
         { label: t.demoAp, href: ANTELOPEPAY_DEMO_URL, externe: true },
       ],

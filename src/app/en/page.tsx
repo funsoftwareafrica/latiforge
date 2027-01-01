@@ -11,6 +11,7 @@ import { InteractiveLab } from "@/components/interactive-lab";
 import { Offers } from "@/components/offers";
 import { ProjectConfigurator } from "@/components/project-configurator";
 import { Founder } from "@/components/founder";
+import { Markets } from "@/components/markets";
 import { TECH_LOGOS, type TechSlug } from "@/components/tech-icons";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -20,11 +21,11 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  CreditCard,
   Croissant,
   FileText,
+  Calculator,
+  ReceiptText,
   Flame,
-  Globe,
   Layers,
   Mail,
   MessageCircle,
@@ -40,7 +41,6 @@ import {
   ANTELOPEPAY_DEMO_URL,
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
-  FAKTI_URL,
   MAILTO,
   SITE_URL,
   whatsappUrl,
@@ -53,14 +53,14 @@ import {
    ════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  title: "Latiforge — Software studio: fintech, SaaS & business tools",
+  title: "Latiforge — Business & accounting software, Niger & Belgium",
   description:
-    "Latiforge designs web applications, SaaS platforms and custom business software. An independent software studio based in Niamey, Niger — available for remote projects across Europe and worldwide.",
+    "Latiforge builds custom business and accounting software for companies in Niger and Belgium, and then worldwide.",
   alternates: { canonical: "/en", languages: { fr: "/fr", en: "/en", "x-default": "/" } },
   openGraph: {
-    title: "Latiforge — Reliable software, built to last",
+    title: "Latiforge — Custom business and accounting software",
     description:
-      "Reliable, scalable, easy-to-use web applications, SaaS platforms and custom business software. Independent software studio — remote projects in Europe and worldwide.",
+      "Accounting, invoicing, management: reliable software for companies in Niger and Belgium.",
     url: `${SITE_URL}/en`,
     siteName: "Latiforge",
     locale: "en_US",
@@ -71,15 +71,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Latiforge — software studio: fintech, SaaS & business tools",
+        alt: "Latiforge — business and accounting software",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Latiforge — Reliable software, built to last",
+    title: "Latiforge — Custom business and accounting software",
     description:
-      "Web applications, SaaS platforms and custom business software. Independent software studio — remote projects in Europe and worldwide.",
+      "Accounting, invoicing, management: reliable software for companies in Niger and Belgium.",
     images: ["/og-image.png"],
   },
 };
@@ -173,18 +173,18 @@ function Hero() {
             className="gap-2 border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary"
           >
             <Flame className="size-3.5" aria-hidden />
-            Independent software studio
+            Business & accounting software agency
           </Badge>
 
           <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
-            Reliable software,{" "}
-            <span className="text-gradient-forge">built to last.</span>
+            Your operations and accounting,{" "}
+            <span className="text-gradient-forge">forged to fit.</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Latiforge designs web applications, SaaS platforms and custom
-            business software for companies that want to streamline their
-            operations and accelerate their digital transformation.
+            Latiforge builds business and accounting software for companies
+            in Niger and Belgium: invoicing, accounting, inventory and
+            reporting, adapted to your country&apos;s rules.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -200,15 +200,15 @@ function Hero() {
               variant="outline"
               className="h-12 px-7 text-base"
             >
-              <a href="#produits">Explore our products</a>
+              <a href="#services">See our solutions</a>
             </Button>
           </div>
 
           {/* Quick proof: understood in under ten seconds */}
           <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
             {[
-              "4 products built in-house",
-              "Interactive demos to try",
+              "SYSCOHADA and Belgian PCMN",
+              "Niger and Belgium VAT",
               "Quote configured online",
             ].map((proof) => (
               <li key={proof} className="flex items-center gap-1.5">
@@ -219,8 +219,8 @@ function Hero() {
           </ul>
 
           <p className="mt-6 text-sm text-muted-foreground">
-            Based in Niamey, Niger. Available for remote projects in Europe
-            and worldwide.
+            Based in Niamey, serving Niger and Belgium, and then the
+            world.
           </p>
         </div>
 
@@ -280,52 +280,52 @@ function ValueProp() {
 /* ══════════════════ 3. SERVICES ══════════════════ */
 const SERVICES = [
   {
-    icon: Globe,
-    title: "Professional website creation",
+    icon: Calculator,
+    title: "Accounting software",
     description:
-      "Fast, elegant showcase and e-commerce websites, designed to build trust and turn your visitors into clients.",
-  },
-  {
-    icon: AppWindow,
-    title: "Web application development",
-    description:
-      "Professional applications tailored to your business processes, accessible from a browser and simple to use.",
-  },
-  {
-    icon: Smartphone,
-    title: "Android and iOS mobile apps",
-    description:
-      "Cross-platform apps built with Flutter, or installable web apps (PWA): your tools in the pocket of your teams and clients.",
+      "Journal entries, ledgers and financial statements, designed around your framework: SYSCOHADA in Niger, the Belgian chart of accounts (PCMN) in Belgium.",
   },
   {
     icon: FileText,
-    title: "Custom management software",
+    title: "Custom business software",
     description:
-      "Invoicing, sales management, inventory, activity tracking and administrative organisation: tools that fit the way you work.",
+      "Sales, inventory, activity tracking and administration: tools that follow your real processes.",
+  },
+  {
+    icon: ReceiptText,
+    title: "Invoicing and VAT",
+    description:
+      "Quotes, invoices, reminders and per-country VAT, with structured e-invoicing (Peppol) readiness for Belgium.",
+  },
+  {
+    icon: AppWindow,
+    title: "Web applications and SaaS",
+    description:
+      "Browser-based applications with user accounts, permissions and subscriptions.",
   },
   {
     icon: Layers,
-    title: "SaaS platforms",
+    title: "Integrations and data migration",
     description:
-      "Online platforms with user accounts, permissions, subscriptions and the features your business needs.",
+      "Connection to your existing tools, import from Excel or legacy software, exports for your accountant.",
   },
   {
-    icon: CreditCard,
-    title: "Fintech solutions",
+    icon: Smartphone,
+    title: "Mobile applications",
     description:
-      "Tools for payment collection, reconciliation and financial reporting, designed around each project's needs.",
+      "Android and iOS apps with Flutter, or installable web apps (PWA) for your field teams.",
   },
   {
     icon: Sparkles,
-    title: "Artificial intelligence and automation",
+    title: "Automation and AI",
     description:
-      "Automating repetitive tasks, data analysis and smart assistants: AI applied where it genuinely saves you time.",
+      "Automated data entry and checks, data analysis and smart assistants.",
   },
   {
     icon: ShieldCheck,
-    title: "App maintenance and security",
+    title: "Maintenance and security",
     description:
-      "Fixes, updates, backups and security hardening: your application stays reliable over time.",
+      "Fixes, updates, backups and security hardening: your software stays reliable over time.",
   },
 ];
 
@@ -335,13 +335,13 @@ function Services() {
       <SectionHeader
         label="Services"
         title="What we build"
-        subtitle="Digital solutions designed around your company's real needs."
+        subtitle="Business and accounting software designed around your company's real needs."
       />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {SERVICES.map((service, index) => (
           <SpotlightCard
             key={service.title}
-            className="group rounded-2xl border border-border/70 bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_8px_40px_-12px_oklch(0.7_0.19_45/0.3)]"
+            className={`group rounded-2xl border ${index < 3 ? "border-primary/50 bg-gradient-to-b from-primary/10 to-card" : "border-border/70 bg-card"} p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_8px_40px_-12px_oklch(0.7_0.19_45/0.3)]`}
           >
             <div className="flex items-start justify-between">
               <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
@@ -381,78 +381,7 @@ function Products() {
           subtitle="Software solutions built to meet the concrete needs of businesses and professionals."
         />
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {/* Product 1: Fakti — deployed, public demo */}
-          <article className="flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card">
-            <div className="border-b border-border/60 bg-muted/40 p-4">
-              <Image
-                src="/produits/fakti-capture.png"
-                alt="Screenshot of the Fakti demo — invoicing interface"
-                width={1280}
-                height={800}
-                className="h-auto w-full rounded-xl ring-1 ring-border/60"
-              />
-            </div>
-            <div className="flex flex-1 flex-col p-6 sm:p-8">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge
-                  variant="outline"
-                  className="border-primary/40 bg-primary/10 text-primary"
-                >
-                  SaaS · Invoicing
-                </Badge>
-                <Badge
-                  variant="outline"
-                  className="gap-2 border-primary/40 bg-primary/10 text-primary"
-                >
-                  <span className="pulse-dot" aria-hidden />
-                  Live
-                </Badge>
-              </div>
-              <h3 className="mt-5 text-2xl font-bold">Fakti</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Fakti simplifies quote, invoice and payment management. Built
-                for small and medium-sized businesses, it helps you organise
-                invoicing and keep track of payments.
-              </p>
-              <ul
-                aria-label="Fakti main features"
-                className="mt-4 flex flex-wrap gap-2"
-              >
-                {[
-                  "Quotes & PDF invoices",
-                  "Payment tracking",
-                  "Automatic reminders",
-                  "Configurable taxes",
-                  "Data export",
-                  "Installable (PWA)",
-                ].map((feature) => (
-                  <li
-                    key={feature}
-                    className="rounded-full border border-border/70 bg-muted/40 px-3 py-1 text-xs text-muted-foreground"
-                  >
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-xs text-muted-foreground">
-                Built with the studio stack: Next.js · React · TypeScript ·
-                PostgreSQL · PWA
-              </p>
-              <div className="mt-auto pt-7">
-                <Button asChild className="btn-shine">
-                  <a href={FAKTI_URL} target="_blank" rel="noopener noreferrer">
-                    Try the demo
-                    <ArrowUpRight className="size-4" aria-hidden />
-                  </a>
-                </Button>
-                <p className="mt-3 text-xs text-muted-foreground">
-                  No signup required · Full interactive demo
-                </p>
-              </div>
-            </div>
-          </article>
-
+        <div className="grid gap-6 lg:grid-cols-3">
           {/* Product 2: AntelopePay — demo online, progressive rollout */}
           <article className="flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card">
             <div className="border-b border-border/60 bg-muted/40 p-4">
@@ -821,10 +750,9 @@ function About() {
       />
       <div className="mx-auto max-w-3xl space-y-4 text-center">
         <p className="text-lg leading-relaxed text-muted-foreground">
-          Latiforge is an independent software studio based in Niamey,
-          Niger. We build web applications, SaaS platforms and business
-          software with particular attention to reliability, ease of use and
-          maintainability.
+          Latiforge is an agency building business and accounting
+          software, based in Niamey. We serve Niger and Belgium first, with
+          the ambition of then supporting companies all over the world.
         </p>
         <p className="text-lg leading-relaxed text-muted-foreground">
           Our approach rests on one conviction: good software solves a
@@ -984,6 +912,7 @@ export default function PageEn() {
       <SiteNav home locale="en" />
       <main className="flex-1">
         <Hero />
+        <Markets locale="en" />
         <ValueProp />
         <Services />
         <Products />
@@ -1027,7 +956,7 @@ const QUESTIONS_EN = [
   {
     question: "What kind of software do you build?",
     reponse:
-      "Custom web applications, SaaS platforms, management software (invoicing, inventory, activity tracking), automation tools, dashboards and financial tracking solutions. Our own products, Fakti and AntelopePay, illustrate these areas.",
+      "Accounting software, business software (invoicing, inventory, activity tracking), web applications, SaaS platforms, automation and dashboards.",
   },
   {
     question: "How do payments work?",
@@ -1052,7 +981,7 @@ const QUESTIONS_EN = [
   {
     question: "Can we test your products?",
     reponse:
-      "Yes. Fakti and AntelopePay are available online as free demos, no signup required. For a custom business application, we arrange a personalised demo on request.",
+      "Yes. AntelopePay is available online as a free demo, no signup required. For a custom business application, we arrange a personalised demo on request.",
   },
   {
     question: "How do we start a project?",

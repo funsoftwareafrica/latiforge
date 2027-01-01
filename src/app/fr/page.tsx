@@ -11,6 +11,7 @@ import { InteractiveLab } from "@/components/interactive-lab";
 import { Offers } from "@/components/offers";
 import { ProjectConfigurator } from "@/components/project-configurator";
 import { Founder } from "@/components/founder";
+import { Markets } from "@/components/markets";
 import { TECH_LOGOS, type TechSlug } from "@/components/tech-icons";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -20,11 +21,11 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  CreditCard,
   Croissant,
   FileText,
+  Calculator,
+  ReceiptText,
   Flame,
-  Globe,
   Layers,
   Mail,
   MessageCircle,
@@ -41,7 +42,6 @@ import {
   ANTELOPEPAY_WHATSAPP_URL,
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
-  FAKTI_URL,
   MAILTO,
   SITE_URL,
   WHATSAPP_DEFAULT_URL,
@@ -57,14 +57,14 @@ import {
    ════════════════════════════════════════════════════════════ */
 
 export const metadata: Metadata = {
-  title: "Latiforge — Studio logiciel : fintech, SaaS & logiciels métier",
+  title: "Latiforge — Logiciels métier et comptables, Niger & Belgique",
   description:
-    "Latiforge conçoit des applications web, des plateformes SaaS et des logiciels métier sur mesure. Studio logiciel indépendant basé à Niamey, disponible pour des projets à distance en Europe et à l'international.",
+    "Latiforge crée des logiciels métier et comptables sur mesure pour les entreprises du Niger et de Belgique, puis du monde entier.",
   alternates: { canonical: "/fr", languages: { fr: "/fr", en: "/en", "x-default": "/" } },
   openGraph: {
-    title: "Latiforge — Des logiciels fiables, forgés pour durer",
+    title: "Latiforge — Logiciels métier et comptables sur mesure",
     description:
-      "Applications web, plateformes SaaS et logiciels métier sur mesure : fiables, évolutifs et faciles à utiliser. Studio logiciel indépendant, projets à distance en Europe et à l'international.",
+      "Comptabilité, facturation, gestion : des logiciels fiables pour les entreprises du Niger et de Belgique.",
     url: `${SITE_URL}/fr`,
     siteName: "Latiforge",
     locale: "fr_FR",
@@ -75,15 +75,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Latiforge — studio logiciel : fintech, SaaS & logiciels métier",
+        alt: "Latiforge — logiciels métier et comptables",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Latiforge — Des logiciels fiables, forgés pour durer",
+    title: "Latiforge — Logiciels métier et comptables sur mesure",
     description:
-      "Applications web, plateformes SaaS et logiciels métier sur mesure. Studio logiciel indépendant, projets à distance en Europe et à l'international.",
+      "Comptabilité, facturation, gestion : des logiciels fiables pour les entreprises du Niger et de Belgique.",
     images: ["/og-image.png"],
   },
 };
@@ -172,19 +172,18 @@ function Hero() {
             className="gap-2 border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary"
           >
             <Flame className="size-3.5" aria-hidden />
-            Studio logiciel indépendant
+            Agence de logiciels métier & comptables
           </Badge>
 
           <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
-            Des logiciels fiables,{" "}
-            <span className="text-gradient-forge">forgés pour durer.</span>
+            Votre gestion et votre comptabilité,{" "}
+            <span className="text-gradient-forge">forgées sur mesure.</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Latiforge conçoit des applications web, des plateformes SaaS et
-            des logiciels métier sur mesure pour les entreprises qui
-            souhaitent simplifier leurs opérations et accélérer leur
-            transformation numérique.
+            Latiforge crée des logiciels métier et comptables pour les
+            entreprises du Niger et de Belgique : facturation, comptabilité,
+            stocks et pilotage, adaptés aux règles de votre pays.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -200,15 +199,15 @@ function Hero() {
               variant="outline"
               className="h-12 px-7 text-base"
             >
-              <a href="#produits">Découvrir nos produits</a>
+              <a href="#services">Voir nos solutions</a>
             </Button>
           </div>
 
           {/* Preuve rapide : à comprendre en moins de dix secondes */}
           <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
             {[
-              "4 produits forgés en interne",
-              "Démos interactives à essayer",
+              "SYSCOHADA et PCMN",
+              "TVA Niger et Belgique",
               "Devis configuré en ligne",
             ].map((preuve) => (
               <li key={preuve} className="flex items-center gap-1.5">
@@ -219,8 +218,8 @@ function Hero() {
           </ul>
 
           <p className="mt-6 text-sm text-muted-foreground">
-            Basé à Niamey, Niger. Disponible pour des projets à distance en
-            Europe et à l&apos;international.
+            Basés à Niamey, au service du Niger et de la Belgique, puis du
+            monde entier.
           </p>
         </div>
 
@@ -280,52 +279,52 @@ function ValueProp() {
 /* ══════════════════ 3. SERVICES ══════════════════ */
 const SERVICES = [
   {
-    icon: Globe,
-    title: "Création de sites web professionnels",
+    icon: Calculator,
+    title: "Logiciels comptables",
     description:
-      "Sites vitrines et sites e-commerce rapides et élégants, pensés pour donner confiance et convertir vos visiteurs en clients.",
-  },
-  {
-    icon: AppWindow,
-    title: "Développement d'applications web",
-    description:
-      "Des applications professionnelles adaptées à vos processus métier, accessibles depuis un navigateur et simples à utiliser.",
-  },
-  {
-    icon: Smartphone,
-    title: "Applications mobiles Android et iOS",
-    description:
-      "Applications cross-platform avec Flutter ou applications web installables (PWA) : vos outils dans la poche de vos équipes et de vos clients.",
+      "Tenue des écritures, journaux, grand livre et états financiers, conçus selon votre référentiel : SYSCOHADA au Niger, PCMN en Belgique.",
   },
   {
     icon: FileText,
-    title: "Logiciels de gestion sur mesure",
+    title: "Logiciels métier sur mesure",
     description:
-      "Facturation, gestion commerciale, stocks, suivi d'activité et organisation administrative : des outils adaptés à votre manière de travailler.",
+      "Gestion commerciale, stocks, suivi d'activité et organisation administrative : des outils qui suivent vos processus réels.",
+  },
+  {
+    icon: ReceiptText,
+    title: "Facturation et TVA",
+    description:
+      "Devis, factures, relances et TVA paramétrée par pays, avec préparation à la facturation électronique structurée (Peppol) pour la Belgique.",
+  },
+  {
+    icon: AppWindow,
+    title: "Applications web et SaaS",
+    description:
+      "Des applications accessibles depuis un navigateur, avec comptes utilisateurs, permissions et abonnements.",
   },
   {
     icon: Layers,
-    title: "Plateformes SaaS",
+    title: "Intégrations et reprise de données",
     description:
-      "Des plateformes en ligne intégrant les comptes utilisateurs, les permissions, les abonnements et les fonctionnalités nécessaires à votre activité.",
+      "Connexion à vos outils existants, import depuis Excel ou un ancien logiciel, exports pour votre comptable.",
   },
   {
-    icon: CreditCard,
-    title: "Solutions fintech",
+    icon: Smartphone,
+    title: "Applications mobiles",
     description:
-      "Des outils de suivi des encaissements, de rapprochement et de reporting financier, conçus selon les besoins du projet.",
+      "Applications Android et iOS avec Flutter, ou applications web installables (PWA) pour vos équipes de terrain.",
   },
   {
     icon: Sparkles,
-    title: "Intelligence artificielle et automatisation",
+    title: "Automatisation et IA",
     description:
-      "Automatisation des tâches répétitives, analyse de données et assistants intelligents : l'IA appliquée là où elle vous fait réellement gagner du temps.",
+      "Saisie et contrôles répétitifs automatisés, analyse de données et assistants intelligents.",
   },
   {
     icon: ShieldCheck,
-    title: "Maintenance et sécurité des applications",
+    title: "Maintenance et sécurité",
     description:
-      "Corrections, mises à jour, sauvegardes et durcissement de la sécurité : votre application reste fiable dans la durée.",
+      "Corrections, mises à jour, sauvegardes et sécurité renforcée : votre logiciel reste fiable dans la durée.",
   },
 ];
 
@@ -335,13 +334,13 @@ function Services() {
       <SectionHeader
         label="Services"
         title="Ce que nous construisons"
-        subtitle="Des solutions numériques conçues autour des besoins réels de votre entreprise."
+        subtitle="Des logiciels métier et comptables conçus autour des besoins réels de votre entreprise."
       />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {SERVICES.map((service, index) => (
           <SpotlightCard
             key={service.title}
-            className="group rounded-2xl border border-border/70 bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_8px_40px_-12px_oklch(0.7_0.19_45/0.3)]"
+            className={`group rounded-2xl border ${index < 3 ? "border-primary/50 bg-gradient-to-b from-primary/10 to-card" : "border-border/70 bg-card"} p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_8px_40px_-12px_oklch(0.7_0.19_45/0.3)]`}
           >
             <div className="flex items-start justify-between">
               <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
@@ -381,79 +380,7 @@ function Products() {
           subtitle="Des solutions logicielles conçues pour répondre aux besoins concrets des entreprises et des professionnels."
         />
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {/* Produit 1 : Fakti — déployé, démo publique */}
-          <article className="flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card">
-            <div className="border-b border-border/60 bg-muted/40 p-4">
-              <Image
-                src="/produits/fakti-capture.png"
-                alt="Capture d'écran de la démo Fakti — interface de facturation"
-                width={1280}
-                height={800}
-                className="h-auto w-full rounded-xl ring-1 ring-border/60"
-              />
-            </div>
-            <div className="flex flex-1 flex-col p-6 sm:p-8">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge
-                  variant="outline"
-                  className="border-primary/40 bg-primary/10 text-primary"
-                >
-                  SaaS · Facturation
-                </Badge>
-                <Badge
-                  variant="outline"
-                  className="gap-2 border-primary/40 bg-primary/10 text-primary"
-                >
-                  <span className="pulse-dot" aria-hidden />
-                  En ligne
-                </Badge>
-              </div>
-              <h3 className="mt-5 text-2xl font-bold">Fakti</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Fakti simplifie la gestion des devis, des factures et des
-                encaissements. Conçu pour les petites et moyennes entreprises,
-                il permet de mieux organiser la facturation et de suivre les
-                paiements.
-              </p>
-              <ul
-                aria-label="Fonctionnalités principales de Fakti"
-                className="mt-4 flex flex-wrap gap-2"
-              >
-                {[
-                  "Devis & factures PDF",
-                  "Suivi des encaissements",
-                  "Relances automatiques",
-                  "TVA paramétrable",
-                  "Export des données",
-                  "Installable (PWA)",
-                ].map((feature) => (
-                  <li
-                    key={feature}
-                    className="rounded-full border border-border/70 bg-muted/40 px-3 py-1 text-xs text-muted-foreground"
-                  >
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-xs text-muted-foreground">
-                Conçu avec la stack du studio : Next.js · React · TypeScript ·
-                PostgreSQL · PWA
-              </p>
-              <div className="mt-auto pt-7">
-                <Button asChild className="btn-shine">
-                  <a href={FAKTI_URL} target="_blank" rel="noopener noreferrer">
-                    Essayer la démo
-                    <ArrowUpRight className="size-4" aria-hidden />
-                  </a>
-                </Button>
-                <p className="mt-3 text-xs text-muted-foreground">
-                  Aucune inscription requise · Démo interactive complète
-                </p>
-              </div>
-            </div>
-          </article>
-
+        <div className="grid gap-6 lg:grid-cols-3">
           {/* Produit 2 : AntelopePay — démonstration en ligne, déploiement progressif */}
           <article className="flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card">
             <div className="border-b border-border/60 bg-muted/40 p-4">
@@ -825,10 +752,10 @@ function About() {
       />
       <div className="mx-auto max-w-3xl space-y-4 text-center">
         <p className="text-lg leading-relaxed text-muted-foreground">
-          Latiforge est un studio logiciel indépendant basé à Niamey, au
-          Niger. Nous développons des applications web, des plateformes SaaS
-          et des logiciels métier avec une attention particulière portée à la
-          fiabilité, à la simplicité d&apos;utilisation et à la maintenabilité.
+          Latiforge est une agence de création de logiciels métier et
+          comptables, basée à Niamey. Nous servons d&apos;abord le Niger et la
+          Belgique, avec l&apos;ambition d&apos;accompagner ensuite des
+          entreprises partout dans le monde.
         </p>
         <p className="text-lg leading-relaxed text-muted-foreground">
           Notre approche repose sur une conviction : un bon logiciel doit
@@ -989,6 +916,7 @@ export default function HomeFr() {
       <SiteNav home locale="fr" />
       <main className="flex-1">
         <Hero />
+        <Markets locale="fr" />
         <ValueProp />
         <Services />
         <Products />

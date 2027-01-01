@@ -14,14 +14,13 @@ import {
 import { Button } from "@/components/ui/button";
 import {
   ANTELOPEPAY_DEMO_URL,
-  FAKTI_URL,
 } from "@/lib/site";
 
 /* ════════════════════════════════════════════════════════════
    LABORATOIRE INTERACTIF — « ce que nous savons construire »
    Deux démonstrations 100 % côté client, données fictives :
-   1. Mini-facture Fakti : lignes éditables, TVA paramétrable,
-      calculs HT / TVA / TTC en FCFA en temps réel.
+   1. Mini-facture Niger ou Belgique : lignes éditables, TVA,
+      calculs HT / TVA / TTC en FCFA ou en euros.
    2. Mini tableau de bord : KPI calculés + graphique + mouvements.
    ════════════════════════════════════════════════════════════ */
 
@@ -31,17 +30,16 @@ const TEXTE = {
     title: "Testez ce que nous savons construire",
     subtitle:
       "Deux démonstrations sécurisées, directement ici : manipulez-les, c'est fait pour. Les données sont fictives ; les calculs, eux, sont réels.",
-    demoFacture: "Mini-facture Fakti",
+    demoFacture: "Mini-facture",
     demoDashboard: "Tableau de bord financier",
     factureDesc:
-      "Composez une facture : ajoutez des lignes, ajustez quantités et prix unitaires, changez le taux de TVA. Les totaux se recalculent instantanément, comme dans Fakti.",
+      "Composez une facture : ajoutez des lignes, ajustez quantités et prix unitaires, choisissez le pays et le taux de TVA. Les totaux se recalculent instantanément.",
     dashboardDesc:
       "Un tableau de bord de suivi financier : recettes, dépenses, solde et marge calculés à partir des opérations. C'est la logique derrière AntelopePay.",
     factureTitre: "Facture",
     factureNo: "N° F-2026-0042",
     factureDate: "Émise le 01/12/2026",
     clientLabel: "Client",
-    clientNom: "Boutique Sahel SARL",
     article: "Article",
     quantite: "Qté",
     prixUnitaire: "Prix unitaire",
@@ -51,9 +49,12 @@ const TEXTE = {
     tva: "TVA",
     totalTTC: "Total TTC",
     tvaLabel: "Taux de TVA",
+    paysLabel: "Pays",
+    paysNE: "Niger",
+    paysBE: "Belgique",
+    entreprise: "Votre entreprise",
+    devisCta: "Demander un logiciel comme celui-ci",
     dev: "Démo fictive — données d'exemple",
-    essayerFakti: "Ouvrir la vraie démo Fakti",
-    essayerFaktiNote: "Démo interactive complète · sans inscription",
     kpiRecettes: "Recettes (12 mois)",
     kpiDepenses: "Dépenses (12 mois)",
     kpiSolde: "Solde net",
@@ -80,17 +81,16 @@ const TEXTE = {
     title: "Try what we know how to build",
     subtitle:
       "Two secure demos, right here: play with them, they are made for it. The data is fictional; the calculations are real.",
-    demoFacture: "Mini-invoice (Fakti)",
+    demoFacture: "Mini-invoice",
     demoDashboard: "Financial dashboard",
     factureDesc:
-      "Build an invoice: add lines, adjust quantities and unit prices, change the VAT rate. Totals recalculate instantly, just like in Fakti.",
+      "Build an invoice: add lines, adjust quantities and unit prices, pick the country and VAT rate. Totals recalculate instantly.",
     dashboardDesc:
       "A financial tracking dashboard: revenue, expenses, balance and margin computed from operations. That is the logic behind AntelopePay.",
     factureTitre: "Invoice",
     factureNo: "No. F-2026-0042",
     factureDate: "Issued on 01 Dec 2026",
     clientLabel: "Client",
-    clientNom: "Boutique Sahel Ltd",
     article: "Item",
     quantite: "Qty",
     prixUnitaire: "Unit price",
@@ -100,9 +100,12 @@ const TEXTE = {
     tva: "VAT",
     totalTTC: "Total incl. VAT",
     tvaLabel: "VAT rate",
+    paysLabel: "Country",
+    paysNE: "Niger",
+    paysBE: "Belgium",
+    entreprise: "Your company",
+    devisCta: "Request software like this",
     dev: "Fictional demo — sample data",
-    essayerFakti: "Open the real Fakti demo",
-    essayerFaktiNote: "Full interactive demo · no sign-up",
     kpiRecettes: "Revenue (12 months)",
     kpiDepenses: "Expenses (12 months)",
     kpiSolde: "Net balance",
@@ -128,12 +131,29 @@ const TEXTE = {
 
 type Ligne = { description: string; quantite: number; prix: number };
 
-const LIGNES_INITIALES: Ligne[] = [
-  { description: "Abonnement Fakti — formule Pro", quantite: 3, prix: 15_000 },
-  { description: "Formation équipe (demi-journée)", quantite: 1, prix: 75_000 },
-];
+/* Deux marchés : règles, devise et exemples propres à chacun. */
+const MARCHES = {
+  NE: {
+    client: "Boutique Sahel SARL",
+    taux: [19, 0],
+    pas: 500,
+    lignes: [
+      { description: "Abonnement logiciel — 1 mois", quantite: 3, prix: 15_000 },
+      { description: "Formation équipe (demi-journée)", quantite: 1, prix: 75_000 },
+    ],
+  },
+  BE: {
+    client: "Atelier Dupont SRL",
+    taux: [21, 12, 6, 0],
+    pas: 5,
+    lignes: [
+      { description: "Abonnement logiciel — 1 mois", quantite: 3, prix: 45 },
+      { description: "Formation équipe (demi-journée)", quantite: 1, prix: 320 },
+    ],
+  },
+} satisfies Record<string, { client: string; taux: number[]; pas: number; lignes: Ligne[] }>;
 
-const TAUX_TVA = [0, 5, 10, 19];
+type CodeMarche = keyof typeof MARCHES;
 
 /* Données mensuelles fictives (en milliers de FCFA), déterministes */
 const RECETTES_MENSUELLES = [420, 380, 510, 460, 540, 590, 520, 610, 660, 700, 640, 760];
@@ -152,6 +172,11 @@ export function InteractiveLab({ locale = "fr" }: { locale?: "fr" | "en" }) {
     [locale],
   );
   const fcfa = (n: number) => `${fmt.format(n)} FCFA`;
+  const euros = (n: number) =>
+    new Intl.NumberFormat(locale === "fr" ? "fr-BE" : "en-IE", {
+      style: "currency",
+      currency: "EUR",
+    }).format(n);
 
   return (
     <section id="labo" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
@@ -198,7 +223,7 @@ export function InteractiveLab({ locale = "fr" }: { locale?: "fr" | "en" }) {
 
       <div className="rounded-2xl border border-border/70 bg-card p-1.5 shadow-xl shadow-primary/5">
         {onglet === "facture" ? (
-          <DemoFacture t={t} fcfa={fcfa} />
+          <DemoFacture t={t} fcfa={fcfa} euros={euros} />
         ) : (
           <DemoDashboard t={t} fcfa={fcfa} />
         )}
@@ -207,16 +232,34 @@ export function InteractiveLab({ locale = "fr" }: { locale?: "fr" | "en" }) {
   );
 }
 
-/* ════════════════ DÉMO 1 : MINI-FACTURE FAKTI ════════════════ */
+/* ════════════════ DÉMO 1 : MINI-FACTURE ════════════════ */
 type TexteLab = (typeof TEXTE)["fr"] | (typeof TEXTE)["en"];
 
-function DemoFacture({ t, fcfa }: { t: TexteLab; fcfa: (n: number) => string }) {
-  const [lignes, setLignes] = useState<Ligne[]>(LIGNES_INITIALES);
+function DemoFacture({
+  t,
+  fcfa,
+  euros,
+}: {
+  t: TexteLab;
+  fcfa: (n: number) => string;
+  euros: (n: number) => string;
+}) {
+  const [pays, setPays] = useState<CodeMarche>("NE");
+  const [lignes, setLignes] = useState<Ligne[]>(MARCHES.NE.lignes);
   const [tauxTva, setTauxTva] = useState(19);
 
+  const marche = MARCHES[pays];
+  const montantAffiche = pays === "BE" ? euros : fcfa;
   const totalHT = lignes.reduce((somme, l) => somme + l.quantite * l.prix, 0);
-  const montantTva = Math.round((totalHT * tauxTva) / 100);
+  const brut = (totalHT * tauxTva) / 100;
+  const montantTva = pays === "BE" ? Math.round(brut * 100) / 100 : Math.round(brut);
   const totalTTC = totalHT + montantTva;
+
+  function changerPays(code: CodeMarche) {
+    setPays(code);
+    setLignes(MARCHES[code].lignes);
+    setTauxTva(MARCHES[code].taux[0]);
+  }
 
   function majLigne(index: number, champ: keyof Ligne, valeur: string) {
     setLignes((anciennes) =>
@@ -279,7 +322,7 @@ function DemoFacture({ t, fcfa }: { t: TexteLab; fcfa: (n: number) => string }) 
                     <input
                       type="number"
                       min={0}
-                      step={500}
+                      step={marche.pas}
                       value={ligne.prix}
                       onChange={(e) => majLigne(index, "prix", e.target.value)}
                       aria-label={`${t.prixUnitaire} ${index + 1}`}
@@ -287,7 +330,7 @@ function DemoFacture({ t, fcfa }: { t: TexteLab; fcfa: (n: number) => string }) 
                     />
                   </td>
                   <td className="px-3 py-1.5 text-right font-medium tabular-nums">
-                    {fcfa(ligne.quantite * ligne.prix)}
+                    {montantAffiche(ligne.quantite * ligne.prix)}
                   </td>
                   <td className="px-1 py-1.5 text-center">
                     <button
@@ -328,13 +371,24 @@ function DemoFacture({ t, fcfa }: { t: TexteLab; fcfa: (n: number) => string }) 
             {t.ajouterLigne}
           </Button>
           <label className="flex items-center gap-2 text-sm text-muted-foreground">
+            {t.paysLabel}
+            <select
+              value={pays}
+              onChange={(e) => changerPays(e.target.value as CodeMarche)}
+              className="rounded-md border border-border/70 bg-background px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
+            >
+              <option value="NE">{t.paysNE}</option>
+              <option value="BE">{t.paysBE}</option>
+            </select>
+          </label>
+          <label className="flex items-center gap-2 text-sm text-muted-foreground">
             {t.tvaLabel}
             <select
               value={tauxTva}
               onChange={(e) => setTauxTva(Number(e.target.value))}
               className="rounded-md border border-border/70 bg-background px-2 py-1.5 text-sm focus:border-primary focus:outline-none"
             >
-              {TAUX_TVA.map((taux) => (
+              {marche.taux.map((taux) => (
                 <option key={taux} value={taux}>
                   {taux} %
                 </option>
@@ -349,10 +403,10 @@ function DemoFacture({ t, fcfa }: { t: TexteLab; fcfa: (n: number) => string }) 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground">
-              F
+              LF
             </span>
             <div>
-              <p className="text-sm font-bold">Fakti</p>
+              <p className="text-sm font-bold">{t.entreprise}</p>
               <p className="text-xs text-muted-foreground">{t.factureNo}</p>
             </div>
           </div>
@@ -365,38 +419,35 @@ function DemoFacture({ t, fcfa }: { t: TexteLab; fcfa: (n: number) => string }) 
           <p className="text-xs uppercase tracking-wide text-muted-foreground">
             {t.clientLabel}
           </p>
-          <p className="text-sm font-semibold">{t.clientNom}</p>
+          <p className="text-sm font-semibold">{marche.client}</p>
         </div>
 
         <dl className="mt-5 space-y-2.5 text-sm">
           <div className="flex items-center justify-between">
             <dt className="text-muted-foreground">{t.totalHT}</dt>
-            <dd className="font-medium tabular-nums">{fcfa(totalHT)}</dd>
+            <dd className="font-medium tabular-nums">{montantAffiche(totalHT)}</dd>
           </div>
           <div className="flex items-center justify-between">
             <dt className="text-muted-foreground">
               {t.tva} · {tauxTva} %
             </dt>
-            <dd className="font-medium tabular-nums">{fcfa(montantTva)}</dd>
+            <dd className="font-medium tabular-nums">{montantAffiche(montantTva)}</dd>
           </div>
           <div className="flex items-center justify-between border-t border-border/70 pt-3">
             <dt className="font-semibold">{t.totalTTC}</dt>
             <dd className="text-lg font-bold tabular-nums text-primary">
-              {fcfa(totalTTC)}
+              {montantAffiche(totalTTC)}
             </dd>
           </div>
         </dl>
 
         <div className="mt-auto pt-6">
           <Button asChild className="btn-shine w-full">
-            <a href={`${FAKTI_URL}/demo?utm_source=latiforge&utm_medium=laboratoire&utm_campaign=demo`} target="_blank" rel="noopener noreferrer">
-              {t.essayerFakti}
+            <a href="#contact">
+              {t.devisCta}
               <ArrowUpRight className="size-4" aria-hidden />
             </a>
           </Button>
-          <p className="mt-2.5 text-center text-xs text-muted-foreground">
-            {t.essayerFaktiNote}
-          </p>
         </div>
       </div>
     </div>

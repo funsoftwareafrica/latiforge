@@ -14,7 +14,7 @@ import { CONTACT_EMAIL, WHATSAPP_DEFAULT_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Demander un devis gratuit — Latiforge",
   description:
-    "Obtenez un devis gratuit en 3 minutes : type de projet, budget, besoin. Réponse sous 48 h ouvrées avec périmètre, délai et tarif ferme en FCFA. Latiforge, studio logiciel à Niamey — zone UEMOA.",
+    "Obtenez un devis gratuit en 3 minutes : type de projet, budget, besoin. Réponse sous 48 h ouvrées avec périmètre, délai et tarif ferme. Latiforge, logiciels métier et comptables pour le Niger et la Belgique.",
   alternates: { canonical: "/devis" },
 };
 

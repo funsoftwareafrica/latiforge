@@ -5,10 +5,10 @@ import type { MetadataRoute } from "next";
    --background du site (oklch(0.14 0.008 270) ≈ #121317). */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Latiforge — Studio logiciel (Niamey)",
+    name: "Latiforge — Logiciels métier et comptables",
     short_name: "Latiforge",
     description:
-      "Applications web, plateformes SaaS et logiciels métier sur mesure. Fakti et AntelopePay : deux produits développés par Latiforge, accessibles en ligne.",
+      "Logiciels métier et comptables sur mesure pour le Niger, la Belgique et le monde.",
     start_url: "/",
     display: "standalone",
     background_color: "#121317",

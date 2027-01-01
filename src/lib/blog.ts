@@ -61,7 +61,7 @@ Chaque ligne doit décrire précisément ce qui est vendu : nature, quantité, p
 
 La facture distingue le total hors taxes, la TVA avec son taux, et le total toutes taxes comprises. Si vous vendez à des clients dans plusieurs pays de l'union, attention : les taux diffèrent, de 17 % à 19 % selon le pays (Niger 19 %, Bénin 18 %, Burkina Faso 18 %, Côte d'Ivoire 18 %, Guinée-Bissau 17 %, Mali 18 %, Sénégal 18 %, Togo 18 %).
 
-**Conseil pratique :** si une facture mélange des produits soumis à des taux différents, ventilez la TVA par taux sur des lignes séparées. Un logiciel de facturation paramétré pour la zone fait ce calcul automatiquement — c'est exactement le cas d'usage de Fakti.
+**Conseil pratique :** si une facture mélange des produits soumis à des taux différents, ventilez la TVA par taux sur des lignes séparées. Un logiciel de facturation paramétré pour la zone fait ce calcul automatiquement.
 
 ## 7. Les conditions de paiement
 
@@ -85,7 +85,7 @@ Imprimez cette liste et contrôlez vos trois dernières factures : vous saurez i
 
 ## Pour aller plus loin
 
-Une facture conforme, c'est un règlement plus rapide, un client qui peut déduire sa TVA et un contrôle fiscal sans stress. Si vous voulez appliquer tout cela automatiquement — numérotation séquentielle, TVA des 8 pays, conditions de paiement standardisées — la démo de Fakti est en ligne et gratuite : [fakti-app.netlify.app](https://fakti-app.netlify.app). Et si votre besoin dépasse la facturation, l'agence Latiforge forge des outils métier sur mesure : [demandez un devis](/devis).
+Une facture conforme, c'est un règlement plus rapide, un client qui peut déduire sa TVA et un contrôle fiscal sans stress. Si vous voulez appliquer tout cela automatiquement — numérotation séquentielle, TVA des 8 pays, conditions de paiement standardisées — l'agence Latiforge développe des logiciels métier et comptables sur mesure : [demandez un devis](/devis).
 `,
   },
   {
@@ -147,7 +147,7 @@ Ces cinq réglages transforment une facturation approximative en facturation net
 
 ## En résumé
 
-Retenez le réflexe : pays de la vente d'abord, taux ensuite. Un client à Abidjan, un taux de 18 % ; un client à Niamey, 19 % ; un client à Bissau, 17 %. Pour ne plus y penser, testez la démo gratuite de Fakti : les 8 taux UEMOA sont déjà paramétrés, les montants s'affichent en FCFA entiers — [fakti-app.netlify.app](https://fakti-app.netlify.app). Pour un outil métier complet adapté à votre pays, [parlez-nous de votre projet](/devis).
+Retenez le réflexe : pays de la vente d'abord, taux ensuite. Un client à Abidjan, un taux de 18 % ; un client à Niamey, 19 % ; un client à Bissau, 17 %. Pour vérifier un montant, utilisez notre [calculatrice TVA](/outils/tva). Pour un logiciel adapté à votre pays, [parlez-nous de votre projet](/devis).
 `,
   },
   {
@@ -204,7 +204,7 @@ Ce message ne menace pas : il annonce. Les faits (dates, montant), la demande (7
 
 ## Automatisez pour ne plus y penser
 
-La relance est un rituel, et un rituel se délègue à un outil. Fakti — notre produit de facturation pour les PME FCFA — suit vos factures, repère les échéances dépassées et prépare vos relances, avec les montants en FCFA et la TVA UEMOA déjà paramétrée. Essayez la démo gratuite : [fakti-app.netlify.app](https://fakti-app.netlify.app). Et si vous voulez un outil métier taillé pour votre organisation, [demandez un devis à Latiforge](/devis).
+La relance est un rituel, et un rituel se délègue à un outil : il suit vos factures, repère les échéances dépassées et prépare vos relances. Pour un logiciel taillé pour votre organisation, [demandez un devis à Latiforge](/devis).
 `,
   },
 ];

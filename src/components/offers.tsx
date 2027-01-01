@@ -35,7 +35,8 @@ const TEXTE = {
         accroche:
           "Pour remplacer Excel et le papier par un outil qui suit réellement vos opérations.",
         items: [
-          "Logiciel de gestion sur mesure",
+          "Logiciel métier sur mesure",
+          "Comptabilité (SYSCOHADA, PCMN belge)",
           "Facturation, devis et documents commerciaux",
           "Gestion de stock, clients et fournisseurs",
           "Tableaux de bord et rapports d'activité",
@@ -83,7 +84,8 @@ const TEXTE = {
         accroche:
           "To replace Excel and paper with a tool that actually tracks your operations.",
         items: [
-          "Custom management software",
+          "Custom business software",
+          "Accounting (SYSCOHADA, Belgian PCMN)",
           "Invoicing, quotes and commercial documents",
           "Stock, clients and suppliers management",
           "Activity dashboards and reports",

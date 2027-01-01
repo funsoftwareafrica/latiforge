@@ -28,7 +28,7 @@ const QUESTIONS_FR = [
   {
     question: "Quels logiciels développez-vous ?",
     reponse:
-      "Des applications web sur mesure, des plateformes SaaS, des logiciels de gestion (facturation, stocks, suivi d'activité), des outils d'automatisation, des tableaux de bord et des solutions de suivi financier. Nos produits Fakti et AntelopePay illustrent ces domaines.",
+      "Des logiciels comptables, des logiciels métier (facturation, stocks, suivi d'activité), des applications web et SaaS, des automatisations et des tableaux de bord.",
   },
   {
     question: "Comment fonctionnent les paiements ?",
@@ -53,7 +53,7 @@ const QUESTIONS_FR = [
   {
     question: "Peut-on tester vos produits ?",
     reponse:
-      "Oui. Fakti et AntelopePay sont accessibles en ligne en démonstration gratuite, sans inscription. Pour un logiciel métier développé sur mesure, nous organisons une démonstration personnalisée sur demande.",
+      "Oui. AntelopePay est accessible en ligne en démonstration gratuite, sans inscription. Pour un logiciel métier développé sur mesure, nous organisons une démonstration personnalisée sur demande.",
   },
   {
     question: "Comment démarrer un projet ?",
