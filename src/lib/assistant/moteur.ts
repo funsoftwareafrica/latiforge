@@ -243,8 +243,8 @@ export function reponseScriptee(messages: Message[], locale: Locale): ReponseMot
   if (utilisateurs.length === 0) {
     return {
       reponse: fr
-        ? "Bonjour ! Je suis LATIFORGE AI, conseiller projet du studio. Je vous pose quelques questions pour comprendre votre besoin, puis je prépare un cahier des charges préliminaire que nous pourrons transmettre pour devis. Commençons : quel est votre secteur d'activité ?"
-        : "Hello! I am LATIFORGE AI, the studio's project advisor. I will ask a few questions to understand your need, then prepare a preliminary specification we can send for a quote. Let's start: what is your industry?",
+        ? "Bonjour ! Je suis LATIFORGE AI, l'assistant IA de Latiforge. Je vous pose quelques questions pour comprendre votre besoin, puis je prépare un cahier des charges préliminaire que nous pourrons transmettre pour devis. Commençons : quel est votre secteur d'activité ?"
+        : "Hello! I am LATIFORGE AI, Latiforge's AI assistant. I will ask a few questions to understand your need, then prepare a preliminary specification we can send for a quote. Let's start: what is your industry?",
       propositions: [...t.secteurs],
       resume: null,
       proposerResume: false,

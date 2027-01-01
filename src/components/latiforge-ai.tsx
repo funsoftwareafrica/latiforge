@@ -38,9 +38,9 @@ type Resume = {
 const TEXTE = {
   fr: {
     badge: "LATIFORGE AI",
-    role: "Conseiller projet · Studio Latiforge",
+    role: "Assistant IA · Latiforge",
     accueil:
-      "Bonjour, moi c'est LATIFORGE AI, conseiller projet chez Latiforge. Je comprends tout ce qu'on me dit : parlez-moi librement, avec vos mots, fautes comprises. Racontez-moi votre projet… ou posez-moi n'importe quelle question — culture générale, curiosités, on peut aussi simplement discuter. Je prépare votre cahier des charges quand vous serez prêt.",
+      "Bonjour, je suis LATIFORGE AI, l'assistant IA de Latiforge. Je comprends tout ce qu'on me dit : parlez-moi librement, avec vos mots, fautes comprises. Racontez-moi votre projet… ou posez-moi n'importe quelle question — culture générale, curiosités, on peut aussi simplement discuter. Je prépare votre cahier des charges quand vous serez prêt.",
     erreurApi: "L'assistant est momentanément indisponible. Réessayez dans un instant.",
     erreurServeur: "Impossible de joindre l'assistant. Vérifiez votre connexion.",
     placeholder: "Décrivez votre besoin… (max 1 500 caractères)",
@@ -77,9 +77,9 @@ const TEXTE = {
   },
   en: {
     badge: "LATIFORGE AI",
-    role: "Project advisor · Latiforge studio",
+    role: "AI assistant · Latiforge",
     accueil:
-      "Hello, I'm LATIFORGE AI, project advisor at Latiforge. I understand everything you tell me: talk freely, in your own words, typos included. Tell me about your project… or ask me anything — general knowledge, fun facts, we can also just chat. I'll prepare your specification whenever you're ready.",
+      "Hello, I'm LATIFORGE AI, Latiforge's AI assistant. I understand everything you tell me: talk freely, in your own words, typos included. Tell me about your project… or ask me anything — general knowledge, fun facts, we can also just chat. I'll prepare your specification whenever you're ready.",
     erreurApi: "The assistant is temporarily unavailable. Please try again in a moment.",
     erreurServeur: "Cannot reach the assistant. Check your connection.",
     placeholder: "Describe your need… (max 1,500 characters)",
