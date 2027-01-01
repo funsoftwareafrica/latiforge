@@ -14,7 +14,7 @@ import { NextRequest, NextResponse } from "next/server";
  *
  * hreflang : /fr et /en se référencent mutuellement, x-default → /.
  */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const cookie = request.cookies.get("NEXT_LOCALE")?.value;
 
   let locale: "fr" | "en" | undefined =

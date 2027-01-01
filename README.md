@@ -67,7 +67,7 @@ Trois niveaux testés en cascade :
 2. **SDK local** (`z-ai-web-dev-sdk`, développement sans variables d'env).
 3. **Mode script** — qualification sans IA, toujours disponible.
 
-Limite de débit par IP (`src/middleware.ts`) ; les logs Vercel
+Limite de débit par IP (dans la route `/api/assistant`) ; les logs Vercel
 (`[assistant] modele …`) montrent statut HTTP et modèle sans jamais
 afficher de contenu ni de secret.
 
@@ -118,7 +118,7 @@ src/components/       → latiforge-ai (assistant), project-configurator,
                         site-footer, interactive-lab, theme-toggle,
                         mobile-menu, ui/ (shadcn/ui)
 src/lib/              → site.ts (constantes), blog.ts, assistant/
-src/middleware.ts     → Limite de débit par IP sur les API
+src/proxy.ts         → Redirection de / vers /fr ou /en
 data/                 → leads.json (stockage best-effort)
 public/               → lockup.png, emblem.png, og-image.png, icônes
 ```
